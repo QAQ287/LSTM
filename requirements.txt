@@ -1,0 +1,35 @@
+# Web Framework
+fastapi>=0.136.1
+uvicorn>=0.46.0
+pydantic>=2.13.3
+flask>=3.1.3
+flask-cors>=6.0.2
+
+# Database
+pymysql>=1.1.3
+sqlalchemy>=2.0.49
+
+# Data Processing
+pandas>=3.0.2
+numpy>=2.4.4
+openpyxl>=3.1.5
+
+# Machine Learning & Deep Learning
+# GPU版本 PyTorch (CUDA 11.8)
+torch>=2.1.0+cu118
+torchvision>=0.16.0+cu118
+torchaudio>=2.1.0+cu118
+scikit-learn>=1.8.0
+xgboost>=3.2.0
+
+# Visualization
+matplotlib>=3.10.9
+
+# Utilities
+python-dotenv>=1.2.2
+python-multipart>=0.0.27
+pyjwt>=2.12.1
+requests>=2.33.1
+
+# Testing
+pytest>=9.0.3

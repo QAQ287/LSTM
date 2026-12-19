@@ -1,0 +1,774 @@
+# API 契约文档
+# 版本: 1.0.0
+# 基于OpenAPI 3.0规范
+
+openapi: 3.0.0
+info:
+  title: 交通流量预测系统 API
+  version: 1.0.0
+  description: |
+    前后端分离架构下的RESTful API契约文档
+    
+    ## 架构原则
+    - 前端：纯展示层，负责UI渲染、输入校验、状态管理
+    - 后端：业务逻辑层，负责数据处理、权限校验、流程控制
+    - 通信：HTTP协议 + JSON数据格式
+    - 文档：所有接口必须符合本契约规范
+
+servers:
+  - url: http://localhost:8000
+    description: 开发环境
+
+paths:
+  # ==================== 认证模块 ====================
+  /api/auth/check-username:
+    get:
+      summary: 检查用户名是否可用
+      tags:
+        - 认证
+      parameters:
+        - name: username
+          in: query
+          required: true
+          schema:
+            type: string
+          description: 用户名
+      responses:
+        '200':
+          description: 检查成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  available:
+                    type: boolean
+                    description: 用户名是否可用
+        '400':
+          description: 请求参数错误
+
+  /api/auth/register:
+    post:
+      summary: 用户注册
+      tags:
+        - 认证
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  minLength: 3
+                  maxLength: 20
+                password:
+                  type: string
+                  minLength: 6
+                email:
+                  type: string
+                  format: email
+      responses:
+        '201':
+          description: 注册成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  user_id:
+                    type: integer
+        '400':
+          description: 用户名已存在或参数错误
+
+  /api/auth/login:
+    post:
+      summary: 用户登录
+      tags:
+        - 认证
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: 登录成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token:
+                    type: string
+                  token_type:
+                    type: string
+                  user:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                      username:
+                        type: string
+                      email:
+                        type: string
+        '401':
+          description: 用户名或密码错误
+
+  # ==================== 数据管理模块 ====================
+  /api/data/preprocess:
+    post:
+      summary: 数据预处理
+      tags:
+        - 数据管理
+      description: |
+        执行完整的数据处理流程：
+        1. 格式验证
+        2. 缺失值处理（智能插值）
+        3. 异常值检测（IQR方法）
+        4. 数据标准化（Min-Max归一化）
+        5. 特征提取（时间特征）
+        6. 质量评估（完整性≥95%）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                raw_data:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      time:
+                        type: string
+                        description: 时间戳
+                      flow:
+                        type: number
+                        description: 车流量
+                      speed:
+                        type: number
+                        description: 车速
+                      point:
+                        type: string
+                        description: 监测点
+                      vehicle_type:
+                        type: string
+                        description: 车辆类型
+      responses:
+        '200':
+          description: 预处理成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  processed_data:
+                    type: array
+                    description: 处理后的数据（最多返回100条预览）
+                  stats:
+                    type: object
+                    properties:
+                      original_count:
+                        type: integer
+                      valid_count:
+                        type: integer
+                      completion_rate:
+                        type: number
+                        format: float
+                      time_span:
+                        type: string
+                      point_count:
+                        type: integer
+                      missing_values:
+                        type: integer
+                      outliers:
+                        type: integer
+                      format_valid:
+                        type: boolean
+                      quality_pass:
+                        type: boolean
+                  quality_report:
+                    type: array
+                    description: 质量报告详情
+
+  /api/data/upload:
+    post:
+      summary: 上传CSV数据文件
+      tags:
+        - 数据管理
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: 上传成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  file_id:
+                    type: string
+                  file_name:
+                    type: string
+                  file_size:
+                    type: integer
+                  upload_time:
+                    type: string
+                    format: date-time
+                  status:
+                    type: string
+                  row_count:
+                    type: integer
+
+  /api/data/files:
+    get:
+      summary: 获取已上传文件列表
+      tags:
+        - 数据管理
+      responses:
+        '200':
+          description: 查询成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    file_id:
+                      type: string
+                    file_name:
+                      type: string
+                    file_size:
+                      type: integer
+                    upload_time:
+                      type: string
+                    status:
+                      type: string
+
+  /api/data/files/{file_id}:
+    get:
+      summary: 获取文件详情
+      tags:
+        - 数据管理
+      parameters:
+        - name: file_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 查询成功
+        '404':
+          description: 文件不存在
+
+    delete:
+      summary: 删除上传的文件
+      tags:
+        - 数据管理
+      parameters:
+        - name: file_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 删除成功
+        '404':
+          description: 文件不存在
+
+  /api/data/files/{file_id}/process:
+    post:
+      summary: 处理指定文件
+      tags:
+        - 数据管理
+      parameters:
+        - name: file_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 处理成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PreprocessResponse'
+        '404':
+          description: 文件不存在
+
+  # ==================== 交通数据查询模块 ====================
+  /api/traffic-data:
+    get:
+      summary: 查询交通数据
+      tags:
+        - 交通数据
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 100
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+        - name: road_name
+          in: query
+          schema:
+            type: string
+          description: 路段名称
+        - name: start_time
+          in: query
+          schema:
+            type: string
+            format: date-time
+          description: 开始时间
+        - name: end_time
+          in: query
+          schema:
+            type: string
+            format: date-time
+          description: 结束时间
+        - name: vehicle_type
+          in: query
+          schema:
+            type: string
+          description: 车辆类型
+      responses:
+        '200':
+          description: 查询成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                  total:
+                    type: integer
+                  page:
+                    type: integer
+                  page_size:
+                    type: integer
+
+  /api/traffic-data/by-time-range:
+    get:
+      summary: 按时间范围查询交通数据
+      tags:
+        - 交通数据
+      parameters:
+        - name: start_time
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: end_time
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: road_name
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 查询成功
+
+  /api/traffic-data/historical-before:
+    get:
+      summary: 查询指定时间之前的历史数据
+      tags:
+        - 交通数据
+      parameters:
+        - name: end_time
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 100
+      responses:
+        '200':
+          description: 查询成功
+
+  # ==================== 预测模块 ====================
+  /api/predict:
+    post:
+      summary: 交通流量预测
+      tags:
+        - 预测
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PredictionInput'
+      responses:
+        '200':
+          description: 预测成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  predictions:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        time:
+                          type: string
+                        flow:
+                          type: number
+                        speed:
+                          type: number
+                  confidence_intervals:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ConfidenceInterval'
+                  model_used:
+                    type: string
+                  prediction_time:
+                    type: string
+                    format: date-time
+
+  /api/model/info:
+    get:
+      summary: 获取模型信息
+      tags:
+        - 预测
+      responses:
+        '200':
+          description: 查询成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  models:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+                        type:
+                          type: string
+                        loaded:
+                          type: boolean
+                  device:
+                    type: string
+
+  # ==================== 仪表盘模块 ====================
+  /api/dashboard/stats:
+    get:
+      summary: 获取仪表盘统计数据
+      tags:
+        - 仪表盘
+      responses:
+        '200':
+          description: 查询成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total_predictions:
+                    type: integer
+                  accuracy:
+                    type: number
+                  active_roads:
+                    type: integer
+                  data_points:
+                    type: integer
+
+  /api/dashboard/flow-trend:
+    get:
+      summary: 获取车流量趋势数据
+      tags:
+        - 仪表盘
+      parameters:
+        - name: days
+          in: query
+          schema:
+            type: integer
+            default: 7
+      responses:
+        '200':
+          description: 查询成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    date:
+                      type: string
+                    flow:
+                      type: number
+
+  /api/sections:
+    get:
+      summary: 获取路段列表
+      tags:
+        - 基础数据
+      responses:
+        '200':
+          description: 查询成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    length:
+                      type: number
+
+  /api/monitor-points:
+    get:
+      summary: 获取监测点列表
+      tags:
+        - 基础数据
+      responses:
+        '200':
+          description: 查询成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    location:
+                      type: string
+
+  # ==================== 用户模块 ====================
+  /api/user/profile:
+    get:
+      summary: 获取用户信息
+      tags:
+        - 用户
+      responses:
+        '200':
+          description: 查询成功
+        '401':
+          description: 未授权
+
+    put:
+      summary: 更新用户信息
+      tags:
+        - 用户
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                phone:
+                  type: string
+      responses:
+        '200':
+          description: 更新成功
+
+  /api/user/change-password:
+    post:
+      summary: 修改密码
+      tags:
+        - 用户
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                old_password:
+                  type: string
+                new_password:
+                  type: string
+      responses:
+        '200':
+          description: 修改成功
+        '400':
+          description: 旧密码错误
+
+  /api/user/logs:
+    get:
+      summary: 获取用户操作日志
+      tags:
+        - 用户
+      responses:
+        '200':
+          description: 查询成功
+
+  # ==================== 系统模块 ====================
+  /api/health:
+    get:
+      summary: 健康检查
+      tags:
+        - 系统
+      responses:
+        '200':
+          description: 系统正常
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  lstm_model_loaded:
+                    type: boolean
+                  gru_model_loaded:
+                    type: boolean
+                  ensemble_loaded:
+                    type: boolean
+                  device:
+                    type: string
+                  timestamp:
+                    type: string
+                    format: date-time
+
+components:
+  schemas:
+    PredictionInput:
+      type: object
+      required:
+        - section_id
+        - flow_volume
+        - avg_speed
+        - occupancy_rate
+      properties:
+        section_id:
+          type: integer
+          description: 路段ID
+        flow_volume:
+          type: array
+          items:
+            type: number
+          description: 车流量历史数据
+        avg_speed:
+          type: array
+          items:
+            type: number
+          description: 平均车速历史数据
+        occupancy_rate:
+          type: array
+          items:
+            type: number
+          description: 占有率历史数据
+        vehicle_count:
+          type: array
+          items:
+            type: number
+          description: 车辆数历史数据
+        prediction_horizon:
+          type: integer
+          default: 4
+          minimum: 1
+          maximum: 24
+          description: 预测步长
+        model_type:
+          type: string
+          default: ensemble
+          enum: [lstm, gru, ensemble]
+          description: 模型类型
+        start_time:
+          type: string
+          description: 预测起始时间
+
+    ConfidenceInterval:
+      type: object
+      required:
+        - lower
+        - upper
+      properties:
+        lower:
+          type: number
+          description: 下限值
+        upper:
+          type: number
+          description: 上限值
+
+    PreprocessResponse:
+      type: object
+      properties:
+        processed_data:
+          type: array
+          description: 处理后的数据
+        stats:
+          type: object
+          properties:
+            original_count:
+              type: integer
+            valid_count:
+              type: integer
+            completion_rate:
+              type: number
+            time_span:
+              type: string
+            point_count:
+              type: integer
+            missing_values:
+              type: integer
+            outliers:
+              type: integer
+            format_valid:
+              type: boolean
+            quality_pass:
+              type: boolean
+        quality_report:
+          type: array
+          description: 质量报告
+
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+security:
+  - BearerAuth: []

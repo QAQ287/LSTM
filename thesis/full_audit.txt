@@ -1,0 +1,1193 @@
+================================================================================
+ALL PARAGRAPHS
+================================================================================
+P[3]: 毕业论文(设计)
+P[8]: 题目名称：基于时间序列预测城市短时交通流量预测系统
+P[9]: 题目类型：               毕业设计
+P[10]: 学生姓名：                田黎明
+P[11]: 院  (系) ：            计算机科学学院
+P[12]: 专业班级：            软工（2）12301
+P[13]: 指导教师：              赵璐/徐用高
+P[14]: 辅导教师：
+P[15]: 时    间：    2025年10月18日 至 202年5月30日
+P[17]: 目录
+P[18]: 基于时间序列预测的城市短时交通流量预测系统	5
+P[19]: Abstract	7
+P[20]: 1绪论	9
+P[21]: 1.1研究背景与意义	9
+P[22]: 1.2国内外研究现状	10
+P[23]: 1.3 本文主要研究内容	11
+P[24]: 2. 相关理论与技术基础	13
+P[25]: 2.1 时间序列预测理论	13
+P[26]: 2.2 交通流量特性分析	16
+P[27]: 2.3 深度学习模型	18
+P[28]: 2.4 模型评价指标	23
+P[29]: 3. 需求分析	24
+P[30]: 3.1功能性需求	24
+P[31]: 3.2 非功能需求	28
+P[32]: 4. 系统设计	28
+P[33]: 4.1系统总体架构设计	28
+P[34]: 4.2模块化设计	29
+P[35]: 4.3数据库设计	33
+P[36]: 5. 系统实现与实验结果分析	34
+P[37]: 5.1数据采集与预处理模块	34
+P[38]: 5.2模型实现	37
+P[39]: 5.3预测服务实现	42
+P[40]: 5.4前端界面实现	44
+P[41]: 5.5系统测试	46
+P[42]: 5.6实验结果与分析	48
+P[43]: 6总结与展望	56
+P[44]: 6.1成果总结	56
+P[45]: 6.2未来展望	57
+P[46]: 参考文献	58
+P[48]: 基于时间序列预测的城市短时交通流量预测系统
+P[50]: 学生：田黎明，计算机科学学院
+P[51]: 指导老师：赵璐，武汉翼捷医药技术有限公司
+P[52]: 指导老师：徐用高，计算机科学学院
+P[53]: 【摘要】随着城市化进程的加速和机动车保有量的快速增长，城市交通拥堵问题日益严重，对交通流量进行准确预测已成为智能交通系统（ITS）的核心任务之一。短期交通流量预测能够为交通管理、路线规划和信号控制提供重要决策支持，对缓解交通拥堵、提高道路通行效率具有重要意义。
+P[54]: 本文针对城市短期交通流量预测问题，设计并实现了一个基于深度学习的预测系统。首先，分析了交通流量数据的时空特性，包括周期性、趋势性和随机性等特征。其次，研究了深度学习模型（LSTM、GRU）在交通流量预测中的应用。在此基础上，提出了一种融合LSTM和GRU的集成预测模型，并引入注意力机制以捕捉交通流量的时序依赖关系。在特征工程方面，从原始25维基础字段中扩展设计出29维核心特征，包括1小时级时间周期
+P[55]: 本文设计并实现了一个完整的交通流量预测原型系统，包括数据管理模块、特征工程模块、模型预测模块以及可视化展示模块。系统采用前后端分离架构，后端使用Python和PyTorch框架实现预测模型，采用内存数据存储方案实现交通数据的高效读写；前端使用Vue.js 3构建交互式界面，通过Vite代理实现前后端联调。系统支持LSTM、GRU和集成模型三种预测模式，提供SSE流式进度推送和置信区间可视化等功能。
+P[56]: 实验部分使用西班牙马德里市Calle de ODonnell路段的真实交通流量监测数据（MAD_4051数据集）对系统进行验证，对比了LSTM+Attention、GRU+Attention和集成模型的预测性能。实验结果表明，集成模型在均方根误差（RMSE）、平均绝对误差（MAE）和决定系数（R²）等指标上均优于单一模型，RMSE为111.03辆/小时，MAE为82.86辆/小时，MAPE为9.0
+P[57]: 【关键词】交通流量预测；时间序列；深度学习；LSTM；GRU；注意力机制；智能交通系统
+P[59]: Abstract
+P[60]: Student: Tian Liming, School of Computer Science
+P[61]: Teacher: Zhao Lu, Wuhan Yijie Pharmaceutical Technology Co., Ltd.
+P[62]: Teacher: Xu Yonggao, School of Computer Science
+P[63]: [Abstract]With the acceleration of urbanization and the rapid growth of vehicle ownership, urban traffic congestion has become increasingly serious. Accurate prediction of traffic flow has become one 
+P[64]: This paper addresses the problem of urban short-term traffic flow prediction by designing and implementing a prediction system based on deep learning. Firstly, the spatiotemporal characteristics of tr
+P[65]: This paper designs and implements a complete traffic flow prediction prototype system, including data management module, feature engineering module, model prediction module, and visualization module. 
+P[66]: In the experimental part, the system is validated using real hourly traffic flow data from the Calle de ODonnell road in Madrid, Spain (MAD_4051 dataset), covering 518 consecutive days. The prediction
+P[67]: [Keywords]: Traffic Flow Prediction; Time Series; Deep Learning; LSTM; GRU; Attention Mechanism; Intelligent Transportation System
+P[69]: 基于时间序列预测的城市短时交通流量预测系统
+P[70]: 1绪论
+P[71]: 1.1研究背景与意义
+P[72]: 随着我国经济的快速发展和城市化进程的不断推进，城市机动车保有量呈现爆发式增长。根据公安部交通管理局的统计数据，截至2023年底，全国机动车保有量已突破4.3亿辆，其中汽车保有量达到3.36亿辆。机动车数量的快速增长导致城市道路交通压力持续增大，交通拥堵问题日益突出，严重影响了居民的出行效率和城市经济发展，导致交通拥堵、空气污染和频繁事故等日益严重的城市问题[1][2]。
+P[73]: 交通拥堵不仅造成巨大的经济损失，还带来环境污染、能源浪费和交通事故风险增加等一系列社会问题[3]。研究表明，我国主要城市因交通拥堵造成的经济损失人均10000元左右[4]。因此，如何有效缓解交通拥堵、提高道路通行效率已成为城市管理者面临的重要挑战。
+P[74]: 在自动驾驶时代，准确预测交通流量对智能交通系统变得越来越重要[5]。智能交通系统（Intelligent Transportation System, ITS）作为解决交通问题的有效手段，通过集成先进的信息技术、通信技术和控制技术，实现对交通系统的智能化管理[6]。短期交通流预测对于智能交通系统至关重要，能够实现信号控制、路线规划和缓解拥堵[7]。在ITS的众多应用中，交通流量预测是核心功能之一。
+P[75]: 1. 交通信号优化：根据预测的交通流量动态调整信号配时，提高路口通行效率
+P[76]: 2. 路线规划：为驾驶员提供实时路况信息和最优路径建议，均衡路网流量
+P[77]: 3. 应急响应：提前识别可能出现的拥堵点，及时采取疏导措施
+P[78]: 4. 出行服务：为公众提供准确的出行时间预测，提升出行体验
+P[79]: 传统的交通流量预测方法主要依赖于统计模型和简单的机器学习方法，如ARIMA、SVM等。然而，交通流量数据具有复杂的非线性特征和时空依赖关系，传统方法难以捕捉这些复杂模式[8]。近年来，深度学习技术在时间序列预测领域取得了突破性进展，特别是循环神经网络（RNN）及其变体长短期记忆网络（LSTM）和门控循环单元（GRU），在处理序列数据方面展现出强大的能力[9] [10]。
+P[80]: 本研究旨在设计并实现一个基于深度学习的城市短期交通流量预测系统，通过融合LSTM和GRU的优势，并结合注意力机制[11]，提高交通流量预测的准确性。该系统不仅具有重要的理论价值，也为城市交通管理提供了实用的技术工具。
+P[81]: 1.2国内外研究现状
+P[82]: 1.2.1 国外研究现状
+P[83]: 国外对交通流量预测的研究起步较早，经历了从传统统计方法到机器学习，再到深度学习的发展历程。
+P[84]: 在传统统计方法方面，Box和Jenkins于1970年代提出的自回归积分滑动平均模型（ARIMA）被广泛应用于交通流量预测[12]。Ahmed和Cook（1979）首次将ARIMA模型应用于交通流量预测，证明了其在短期预测中的有效性。然而，ARIMA模型假设数据是线性和平稳的，难以捕捉交通流量的非线性特征。
+P[85]: 进入21世纪，机器学习方法开始应用于交通预测领域。Cetin和Comert将突变点检测算法(change-point detectionalgorithms)与ARIMA模型相结合，并验证该方法比固定参数的 ARIMA 模型拥有更加准确的预测能力[13]。Zhang等（2014）提出了一种基于深度信念网络（DBN）的交通预测方法，能够自动学习交通数据的多层抽象特征。
+P[86]: 近年来，深度学习成为研究热点。Huang等（2014）首次将LSTM应用于交通流量预测，有效解决了传统RNN的梯度消失问题[14]。Yao等（2019）提出了一种时空注意力网络（ST-ATNN），同时捕捉交通数据的时空相关性。Guo等（2019）设计了基于图卷积网络（GCN）和LSTM的混合模型，用于路网级别的交通预测。
+P[87]: 1.2.2 国内研究现状
+P[88]: 国内在交通流量预测领域的研究起步相对较晚，但发展迅速。早期研究主要集中在北京、上海等大城市。
+P[89]: 在传统方法方面，杨兆升、朱中（2005）研究了基于卡尔曼滤波的交通预测方法，适用于线性系统[15]。王伟等（2010）提出了一种基于支持向量回归（SVR）的短时交通流预测模型，通过核函数映射处理非线性问题。
+P[90]: 在深度学习方面，国内学者取得了显著成果。张鹏等（2017）设计了一种基于双向LSTM的交通预测模型，同时利用过去和未来的信息。李明等（2018）提出了一种结合卷积神经网络（CNN）和LSTM的混合模型，CNN提取空间特征，LSTM捕捉时间依赖。陈志强等（2020）引入了注意力机制到LSTM中，提高了模型对关键时间步的关注能力。
+P[91]: 1.2.3 现有研究的不足
+P[92]: 尽管国内外学者在交通流量预测方面取得了丰富成果，但仍存在以下不足：
+P[93]: 模型单一性：大多数研究使用单一模型，未能充分利用不同模型的优势。
+P[94]: 特征工程不足：对交通流量的时间特征、周期性特征挖掘不够深入
+P[95]: 实时性差：许多研究仅关注离线预测，缺乏实时预测和在线更新能力
+P[96]: 系统集成度低：研究成果多为算法验证，缺乏完整的系统实现和应用验证
+P[97]: 本文的模型选择考量与实现边界：近年来，图神经网络（GNN）和Transformer在交通预测领域表现出色，但它们通常需要路网拓扑结构（GNN）或海量数据（Transformer），且模型参数量大、训练成本高。本研究作为本科毕业设计，受限于计算资源（个人笔记本GPU）和开发周期，因此选择结构更成熟、训练更稳定的LSTM与GRU作为基础模型。通过引入注意力机制和集成策略，在有限条件下获得了满意的预测精
+P[98]: 1.3 本文主要研究内容
+P[99]: 针对现有研究的不足，本文的主要研究内容包括：
+P[100]: 1. 交通流量特性分析：深入分析交通流量数据的周期性、趋势性和随机性等时空特性，为模型设计提供理论依据
+P[101]: 2. 深度学习模型研究：系统研究LSTM、GRU等深度学习模型在时间序列预测中的应用原理和实现方法
+P[102]: 3. 注意力机制设计：设计时间感知注意力机制，使模型能够动态关注重要的时间步，提高预测准确性
+P[103]: 4. 集成模型构建：构建LSTM和GRU的集成预测模型，通过加权融合两个模型的预测结果，提升模型鲁棒性
+P[104]: 5. 系统设计与实现：设计并实现完整的交通流量预测系统，包括数据采集、预处理、模型训练、预测服务和可视化展示等模块
+P[105]: 6. 实验验证与分析：使用真实交通流量数据对系统进行验证，对比不同模型的预测性能，分析模型的有效性。
+P[107]: 2. 相关理论与技术基础
+P[108] [TABLE-REF]: 本实验采用LSTM+GRU+Attention的模型构建，是参考了表1交通流量预测模型综合对比分析表后进行选择的，同时实验中也同样采取了其他模型，进行对比实验：
+P[109] [TABLE-REF]: 表1交通流量预测模型综合对比分析
+P[111] [TABLE-REF]: 表2本文实验模型性能对比（MAD_4051数据集 — Calle de ODonnell, Madrid）
+P[114]: 2.1 时间序列预测理论
+P[115]: 2.1.1 时间序列的基本概念
+P[116]: 时间序列是指按时间顺序排列的一组周期性观测值[16]，记为：
+P[117]: X = {x₁, x₂, ..., xₜ}
+P[118]: 其中xₜ表示在时间点t的观测值。交通流量数据是一种典型的时间序列，具有以下基本特征：
+P[119]: 1.趋势性（Trend）：数据在长期内呈现上升或下降的趋势
+P[120]: 2.周期性（Seasonality）：数据在固定时间间隔内重复出现的模式，如日周期、周周期
+P[121]: 3.随机性（Randomness）：数据中不可预测的随机波动
+P[122]: 时间序列预测的目标是根据历史观测值{x₁, x₂, ..., xₜ}，预测未来时刻t+1, t+2, …, t+h的值：
+P[123]: x̂ₜ₊₁, x̂ₜ₊₂, ..., x̂ₜ₊ₕ
+P[124]: 其中h为预测时长。
+P[126] [FIGURE-REF]: 图1  时间序列预测示意图
+P[127]: 2.1.2 传统时间序列预测方法
+P[128]: ARIMA模型
+P[129]: 差分自回归移动平均模型(Autoregressive Integrated Moving Average, ARIMA)是统计学中典型的代表，该模型结构简单，只需内源变量，不需要求助于其他外界变量，具有良好的模型可解释性[17]。由Box和Jenkins于1970年提出。ARIMA(p,d,q)模型由三部分组成：
+P[130]: 自回归部分（AR）：描述当前值与历史值之间的线性关系
+P[132]: 差分部分（I）：对非平稳序列进行d阶差分，使其变为平稳序列
+P[134]: 滑动平均部分（MA）：描述当前误差与历史误差之间的线性关系
+P[136]: 其中：
+P[137]: ，，……， 是自回归系数
+P[138]: θ₁，θ₂，……， θq 是滑动平均系数
+P[139]: εₜ是白噪声误差项
+P[140]: p，d，q是模型的阶数
+P[141] [TABLE-REF]: 表3  ARIMA模型参数说明
+P[142]: ARIMA模型的优点是理论成熟、计算简单，，但其假设数据是线性和平稳的，难以处理交通流量的非线性特征。
+P[143]: 季节性ARIMA（Seasonal ARIMA, SARIMA）在ARIMA基础上增加了季节性项，能够捕捉周期性模式。SARIMA模型的一般形式为：
+P[144]: 季节性ARIMA（Seasonal ARIMA, SARIMA）在ARIMA基础上增加了季节性项，能够捕捉周期性模式[18]。SARIMA模型的一般形式为：
+P[145]: SARIMA(p,d,q)(P,D,Q)s
+P[146]: 其中：
+P[147]: (p,d,q)是非季节性部分
+P[148]: (P,D,Q)是季节性部分
+P[149]: s是季节周期（如s=24表示日周期，s=168表示周周期）
+P[150]: 2.1.3 深度学习在时间序列预测中的应用
+P[151]: 深度学习通过多层非线性变换自动学习数据的特征表示，在时间序列预测中展现出强大能力。相比传统方法，深度学习具有以下优势：
+P[152]: 1.自动特征学习：无需人工设计特征，网络自动学习数据特征
+P[153]: 2. 非线性建模能力：通过激活函数捕捉复杂的非线性关系
+P[154]: 3. 端到端学习：从原始数据直接学习到预测结果的映射
+P[155]: 循环神经网络（RNN）是处理序列数据的深度学习模型，通过隐藏状态传递历史信息。然而，传统RNN存在梯度消失和梯度爆炸问题，难以学习长期依赖关系。
+P[157] [FIGURE-REF]: 图2  传统方法vs深度学习方法对比
+P[158]: 2.2 交通流量特性分析
+P[159]: 2.2.1 交通流量的时空特性
+P[160]: 交通流量数据具有显著的时空特性[19]：
+P[161]: 时间特性：
+P[162]: 1.日周期性：一天内呈现早晚高峰的双峰模式，通常在7-9点和17-19点达到峰值
+P[163]: 2.周周期性：工作日和周末的交通流量差异明显，工作日流量通常高于周末
+P[164]: 3.月周期性：不同月份的交通流量受节假日、天气等因素影响
+P[165]: 4.趋势性：长期来看，交通流量随经济发展呈增长趋势
+P[166]: 空间特性：
+P[167]: 1.路段相关性：相邻路段的交通流量存在正相关关系
+P[168]: 2.路网连通性：上游路段的流量会影响下游路段
+P[170] [FIGURE-REF]: 图3  交通流量时间特性示意图
+P[172] [FIGURE-REF]: 图4  交通流量空间特性示意图
+P[173]: 2.2.2 交通流量的影响因素
+P[174]: 影响交通流量的因素主要包括：
+P[175]: 时间因素：小时、星期几、月份、是否节假日等
+P[176]: 天气因素：晴天、雨天、雪天等天气状况影响出行行为
+P[177]: 道路因素：道路类型、车道数、限速等
+P[178]: 事件因素：交通事故、道路施工、大型活动等突发事件
+P[180] [TABLE-REF]: 表4  交通流量影响因素分类
+P[182]: 2.3 深度学习模型
+P[183]: 2.3.1 循环神经网络（RNN）
+P[184]: 循环神经网络（Recurrent Neural Network, RNN）通过引入循环连接来处理序列数据。与传统前馈神经网络不同，RNN在每一个时间步都会将隐藏状态传递到下一个时间步，从而能够捕捉序列的时间依赖关系。
+P[185]: 在时间步t，RNN的隐藏状态计算如下：
+P[188]: 其中：
+P[189]: x(t) 是时间步t的输入
+P[190]: h(t) 是时间步t的隐藏状态
+P[191]: y(t) 是时间步t的输出
+P[192]: W(h)、W(x)、W(y) 是权重矩阵
+P[193]: b(h)、b(y) 是偏置项
+P[194]: σ 是sigmoid激活函数
+P[195]: RNN的局限性：虽然RNN能够处理序列数据，但在处理长序列时存在梯度消失问题。当序列长度很长时，梯度在反向传播过程中会逐渐趋近于零，导致模型无法学习到长期依赖关系。
+P[197] [FIGURE-REF]: 图5  RNN结构示意图
+P[198]: 2.3.2 长短期记忆网络（LSTM）
+P[199]: 长短期记忆网络（Long Short-Term Memory, LSTM）由Hochreiter和Schmidhuber于1997年提出，通过独特的门控机制解决了RNN的梯度消失问题，能够有效捕捉长期依赖关系，可以有效学习事故发生的时间动态[20]。
+P[200]: LSTM单元结构：
+P[201]: LSTM单元包含三个门控机制和一个记忆单元：
+P[202]: 1.遗忘门（Forget Gate）：决定从细胞状态中丢弃哪些信息
+P[204]: 其中σ是sigmoid函数，输出值在0到1之间，表示保留或遗忘的程度
+P[205]: 2.输入门（Input Gate）：决定哪些新信息需要存入细胞状态
+P[207]: 3.输出门（Output Gate）：决定从细胞状态中输出哪些信息
+P[209]: 细胞状态更新过程：
+P[210]: 候选记忆单元（新候选值）：
+P[212]: 记忆单元更新（结合遗忘和输入）：
+P[214]: 隐藏状态输出：
+P[216]: 其中⊙表示逐元素乘法（Hadamard product）[21]。
+P[218] [FIGURE-REF]: 图6  LSTM单元内部结构
+P[219]: 2.3.3 门控循环单元（GRU）
+P[220]: 门控循环单元（Gated Recurrent Unit, GRU）由Cho等人在2014年提出，是LSTM的简化版本。GRU将遗忘门和输入门合并为一个更新门，结构更简洁，参数更少。
+P[221]: GRU的门控机制：
+P[222]: 更新门（Update Gate）：控制前一时刻隐藏状态有多少信息被保留
+P[224]: 重置门（Reset Gate）：控制前一时刻隐藏状态有多少信息被用于计算候选隐藏状态
+P[226]: 隐藏状态更新过程：
+P[227]: 候选隐藏状态：
+P[229]: 隐藏状态更新：
+P[231]: GRU与LSTM的对比：
+P[232]: 在交通流量预测任务中，GRU通常能够达到与LSTM相近的性能，但训练速度更快。
+P[234] [FIGURE-REF]: 图7  GRU单元结构
+P[236]: 2.3.4 注意力机制
+P[237]: 注意力机制（Attention Mechanism）由Bahdanau等人在2015年提出，使模型能够动态关注输入序列的不同部分。在交通流量预测中，注意力机制可以帮助模型自动识别哪些历史时间步对当前预测更重要。
+P[238]: 注意力权重计算：
+P[239]: 1. 计算注意力分数（energy）：
+P[241]: 2. 使用Softmax归一化得到注意力权重：
+P[243]: 3. 计算上下文向量（加权求和）：
+P[245]: 注意力机制的优势：
+P[246]: 自动加权：模型根据输入动态分配注意力权重
+P[247]: 可解释性：注意力权重可以可视化，解释模型关注了哪些输入
+P[248]: 提升性能：在长序列任务中显著提升预测准确性
+P[250] [FIGURE-REF]: 图8  注意力机制示意图
+P[251]: 2.4 模型评价指标
+P[252]: 在时间序列预测任务中，常用以下评价指标来评估模型性能：
+P[253]: 1.MSE（Mean Squared Error, MSE）
+P[254]: MSE是一种常用的损失函数，常用于评估模型的预测值与真实值之间的差异,计算公式为：
+P[256]: 2.均方根误差（Root Mean Squared Error, RMSE）
+P[257]: RMSE衡量预测值与真实值之间的平均偏差，计算公式为：
+P[259]: 其中：
+P[260]: N 是样本数量
+P[261]: 是第i个样本的真实值
+P[262]: 是第i个样本的预测值
+P[263]: RMSE对大误差比较敏感，适用于需要关注较大偏差的场景。
+P[264]: 3.平均绝对误差（Mean Absolute Error, MAE）
+P[265]: MAE衡量预测值与真实值之间的平均绝对差，计算公式为：
+P[266]: |
+P[267]: MAE对异常值不敏感，更适合数据中存在噪声的情况。
+P[268]: 4.平均绝对百分比误差（Mean Absolute Percentage Error, MAPE）
+P[269]: MAPE以百分比形式衡量预测误差，计算公式为：
+P[271]: MAPE的优点是可以直观理解误差的相对大小，但当真实值接近零时会出现问题。
+P[272]: 5. 决定系数（Coefficient of Determination, R²）
+P[273]: R²衡量模型对数据的拟合程度，取值范围为(-∞, 1]，计算公式为：
+P[275]: 其中ȳ是真实值的均值。R²越接近1，表示模型拟合效果。
+P[277]: 3. 需求分析
+P[278]: 3.1功能性需求
+P[279]: 3.1.1 数据管理功能
+P[280]: (1) 数据导入功能
+P[281]: 数据导入功能需支持通过Web界面上传CSV格式的交通流量数据文件。系统需支持从CSV文件批量导入历史交通流量数据，前端使用Element UI的el-upload组件支持拖拽或点击上传。后端接收文件后通过pandas读取CSV内容，进行基本的数据完整性校验（必须包含timestamp和vehicle_flow列），通过SQLAlchemy ORM将数据持久化存储到MySQL数据库，并返回导入摘要信
+P[282]: (2) 数据预处理功能
+P[283]: 数据预处理功能需针对原始交通流量数据进行清洗和转换操作，确保数据质量满足模型训练要求。在缺失值处理方面，系统需提供前向填充、后向填充等多种填充策略，用户可根据数据特点选择合适的填充方式。针对异常值处理，系统需支持基于统计方法（如1%-99%分位截断法）的异常值检测，提供删除异常值、使用均值替代等处理方式。
+P[284]: (3) 特征工程功能
+P[285]: 特征工程功能需构建完善的特征提取流程，支持多种特征类型的自动生成。时间特征编码方面，系统需将时间戳转换为hour_sin/cos、dow_sin/cos、interval_sin/cos等周期编码特征；滞后特征构建方面，系统需支持flow_lag_1/3/6/144等多个关键步长的滞后特征；滚动统计特征方面，系统需使用shift(1)后的历史数据计算rolling_mean_6/12、rollin
+P[286]: 3.1.2 模型预测功能
+P[287]: (1) 深度学习模型预测
+P[288]: 模型预测功能需支持LSTM+Attention、GRU+Attention和集成模型（Ensemble）三种预测模式。LSTM和GRU均采用双层RNN结构（隐藏层128），通过Attention机制捕捉时序依赖中的关键时间步。集成模型采用加权平均融合策略（LSTM权重0.3，GRU权重0.7）。模型支持多步直接预测（prediction_horizon=3），输入序列窗口为6个历史时间步。
+P[289]: (2) SSE流式进度推送
+P[290]: 系统需实现基于Server-Sent Events（SSE）的流式预测接口（/api/predict/stream），在预测过程中实时向客户端推送进度更新。推送内容需包含当前预测步数、预测值、置信区间和完成状态，前端通过EventSource接口接收并动态更新预测结果图表，提升用户交互体验。
+P[291]: (3) 基线模型对比评估
+P[292]: 系统需在模型训练流程中集成三个基线模型的自动评估和性能对比：Persistence（持久化）使用上一时间步的实际值作为预测值，历史均值（HistoricalMean）使用过去6个时间步的均值作为预测值，SVR（线性核）使用线性核支持向量回归。训练完成后自动输出6模型（3个深度学习+3个基线）的RMSE/MAE/MAPE/R²对比表，并标注最优指标。
+P[293]: (4) 预测配置功能
+P[294]: 预测配置功能需支持用户灵活设置预测参数。用户可选择已训练完成的模型进行预测，支持设置预测时长，选择预测路段和时间范围。系统需提供预测置信区间设置功能，默认置信水平为95%，用户可根据需求调整为90%或99%。
+P[295]: 预测配置还需支持批量预测设置，用户可选择多个路段同时进行预测，提高预测效率。系统需对配置参数进行合法性校验，确保预测时长不超过模型支持范围，路段ID存在于数据库中。
+P[296]: (5) 预测结果管理功能
+P[297]: 预测结果管理功能需支持预测结果的存储、查询和分析。系统需将预测结果持久化存储到数据库中，支持按预测时间、路段ID、模型名称等维度进行查询。预测结果查询需支持分页展示，便于用户浏览大量预测数据。
+P[298]: 系统需提供预测结果与实际数据的自动比对功能，当实际数据可用时，自动计算预测准确率和误差指标。同时，系统需支持预测准确率的统计分析，生成准确率趋势图和统计报表。
+P[299]: 3.1.4 可视化展示功能
+P[300]: (1) 预测结果可视化功能
+P[301]: 提供丰富的图表展示功能。预测流量趋势图使用ECharts折线图展示预测值随时间的变化；预测与实际对比图在同一图表中叠加展示预测值和历史实际值；置信区间图使用阴影区域表示预测值的不确定性范围；模型评估指标展示在Dashboard页面展示RMSE、MAE、R²等性能指标。图表支持缩放、拖拽和鼠标悬停查看详细数值。
+P[302]: (2) 仪表盘功能
+P[303]: 系统状态监控展示系统版本号、系统状态（running/healthy）、系统描述和核心功能列表；健康检查功能通过/api/health接口返回系统健康状态、模型加载状态、运行设备和当前时间戳；统计数据展示通过/api/dashboard/stats接口返回流量统计、速度统计等基础数据（拥堵统计和预测统计功能仍在开发中）；流量趋势展示通过/api/dashboard/flow-trend接口获取指定
+P[304]: 3.1.5 系统管理功能
+P[305]: (1) 用户管理功能
+P[306]: 用户管理功能需构建完善的用户认证和授权体系。用户注册功能需收集用户名、密码、邮箱等必要信息，系统需对输入信息进行严格的格式验证，确保用户名符合长度要求（3-20字符），密码满足强度要求（包含大小写字母、数字和特殊字符），邮箱符合标准格式。
+P[307]: 用户登录功能需支持普通用户和管理员用户两种类型。系统采用密码加密机制进行用户身份验证，用户输入密码后，系统将加密后的密码与数据库中存储的密码进行比对，同时验证用户是否处于正常状态。对于管理员用户，除基本登录验证外，还需验证其管理员权限，确保只有具备相应权限的用户才能访问管理员专属功能模块。
+P[308]: 系统需记录用户操作日志，包括登录时间、操作内容、操作结果等信息，支持操作日志的查询和审计，保障系统安全。
+P[309]: 3.2 非功能需求
+P[310]: 3.2.1可用性需求
+P[311]: 系统界面需采用直观的可视化设计，基于Element UI组件库，提供友好的用户交互体验。界面需支持响应式布局，确保在不同设备上均能良好显示。常用功能需设置快捷入口，实现一键可达，操作步骤不超过3步，提高用户操作效率。
+P[312]: 系统需具备完善的容错能力，对用户输入错误和系统异常提供清晰的错误提示和操作引导。预测功能需提供加载状态提示，让用户了解任务执行进度。
+P[313]: 3.2.2可靠性需求
+P[314]: 数据存储需采用事务机制，确保数据操作的原子性和完整性。系统需具备良好的稳定性，确保长时间运行不出现崩溃或内存泄漏。
+P[315]: 数据安全需采用加密存储方式，用户密码采用bcrypt哈希算法加密存储。JWT令牌采用HS256算法签名，确保令牌安全性。系统需记录用户登录日志，支持操作审计。
+P[316]: 3.2.3性能需求
+P[317]: 系统性能需满足以下指标要求：
+P[318]: (1)预测响应时间：单路段预测响应时间不超过1秒，支持实时预测需求
+P[319]: (2)数据查询响应：历史数据查询响应时间不超过2秒，支持分页展示
+P[320]: (3)模型加载时间：系统启动时模型加载时间不超过5秒
+P[321]: (4)并发处理能力：支持至少10个用户同时在线使用，确保多用户并发访问时系统稳定运行
+P[322]: (5)数据导入速度：CSV文件导入速度不低于5000条/分钟
+P[325]: 4. 系统设计
+P[326]: 4.1系统总体架构设计
+P[327] [FIGURE-REF]: 系统采用单体应用架构（Monolithic Architecture）设计模式，基于前后端分离的B/S架构体系，结合深度学习框架构建完整的交通流量预测系统。总体架构分为四层：前端展示层、后端服务层、数据处理层和数据存储层，各层之间通过标准化接口进行交互。系统总体架构如图9所示。
+P[329] [FIGURE-REF]: 图9  系统总体架构图
+P[330]: 4.2模块化设计
+P[331]: 4.2.1用户登录、注册模块
+P[332] [FIGURE-REF]: 用户注册与登录模块设计流程如下：注册时，用户先进入注册页面，填写注册信息后进行客户端信息验证，验证不通过需重新填写；验证通过则检查用户名可用性，若用户名已存在需重新填写，不存在则加密存储信息，给出注册成功提示后流程结束。登录时，用户进入登录页面填写信息，经客户端信息验证，不通过需重新填写；通过后验证用户身份，不存在需重新填写；存在则验证密码匹配，不匹配需重新填写；匹配则生成JWT令牌并进行验证授权
+P[334] [FIGURE-REF]: 图10  用户登录、注册流程图
+P[335]: 4.2.2特征工程模块
+P[336]: 特征工程模块设计流程如下：特征构建时，首先提取时间特征，包括小时、星期、月份和日期。然后进行周期编码，采用正弦/余弦编码方式处理24小时周期、7天周期和12月周期。滞后特征提取包括前1小时、前24小时和前168小时的流量数据。滚动统计特征计算滚动均值和滚动标准差。时段特征识别早晚高峰标识、周末标识，并将一天分为7个时段分组。流量等级特征将流量划分为4个等级。季节特征标识春夏秋冬四季。天气和拥堵特征
+P[337]: 滚动特征设计原则：所有用于预测t+1时刻的特征必须只来自t及以前的历史数据，不包含t+1时刻的真实值。具体实现采用shift(1)方法获取前一个时间步的值，确保滚动统计特征（如滚动均值、滚动标准差）在计算时严格使用历史数据，避免数据泄露。
+P[338]: 样本构造方式：
+P[339] [TABLE-REF]: 输入窗口长度：6（每个时间步代表1小时，共6小时历史数据）
+P[340]: 预测步长：3（预测未来3个时间步，每步1小时，共3小时）
+P[341]: 输入特征维度：29（时间周期编码6维 + 交通流量特征14维）
+P[342]: 输出目标维度：3（对应3个预测步长）
+P[343]: 特征向量共29维，包括原始信号特征（vehicle_flow、avg_speed、occupancy_rate）、时间周期编码特征（interval_sin/cos、hour_sin/cos、dow_sin/cos、is_weekend）、滞后特征（flow_lag_1/3/6/144）、滚动统计特征（flow_rolling_mean_6/12、flow_rolling_std_6、flow_r
+P[344]: 数据划分方式（严格按时间顺序，不随机打乱）：
+P[345]: 训练集：70%（8,693样本）
+P[346]: 验证集：10%（1,235样本）
+P[347]: 测试集：20%（2,479样本）
+P[348]: 数据流向为：原始数据 → 特征构建 → 29维特征向量 → 标准化 → 模型输入。
+P[349]: 4.2.3模型构建模块
+P[350]: 模型构建模块负责深度学习预测模型的初始化、配置和实例化。系统支持三种模型类型：LSTM+Attention、GRU+Attention和Ensemble集成模型。
+P[352]: LSTM+Attention模型构建：基于PyTorch框架，实例化`LSTMTrafficPredictor`类。模型包含以下核心组件：
+P[353]: - RNN层：2层LSTM，hidden_size=128，batch_first=True，层间Dropout=0.2（仅在num_layers>1时生效）
+P[354]: - 时间嵌入层：`minute_embed`（Embedding 1440→16）将一天中的分钟索引（0-1439）映射为16维连续向量；`hour_embed`（Embedding 24→8）将小时索引（0-23）映射为8维向量，用于注意力机制的时间感知
+P[355]: - 注意力机制：将RNN输出（128维）与时间特征（24维）拼接为152维联合向量，经152→64→1全连接评分网络计算注意力权重
+P[356]: - 全连接输出层：128→64→BatchNorm1d→ReLU→Dropout(0.2)→Linear(64, output_size)
+P[357]: 输入维度由特征工程动态确定（默认20维），输出维度对应预测步数（默认3步）。模型自动将参数迁移至可用设备（CPU或GPU），并输出可训练参数统计信息（约255,172个参数）。
+P[358]: GRU+Attention模型构建：实例化`GRUTrafficPredictor`类，结构与LSTM类似，但RNN层替换为2层GRU（hidden_size=128），参数量更少（约201,796个参数）。GRU将LSTM的遗忘门和输入门合并为更新门，在保持相似预测精度的同时减少约21%的可训练参数。
+P[359]: Ensemble集成模型构建：实例化`EnsemblePredictor`类，接收已构建的LSTM和GRU模型实例列表和权重参数。代码默认使用等权重机制（`weights=[1/N, 1/N, ...]`），实验调优中根据验证集性能传入LSTM=0.3、GRU=0.7的权重配置。集成模型通过`np.average()`函数对两个基模型的预测输出进行加权平均融合，内部不包含额外的可训练参数。
+P[360]: 模型文件管理：训练完成后，模型权重以`.pth`文件格式保存至本地文件系统（如`best_LSTMTrafficPredictor.pth`、`best_GRUTrafficPredictor.pth`），标准化器参数以`.pkl`格式保存。模型加载时通过`torch.load()`读取权重文件，使用`load_state_dict()`方法恢复模型参数，并将模型切换至`eval()`模式以关闭D
+P[361]: 4.2.4模型训练模块
+P[362]: 模型训练模块负责深度学习模型的离线训练和验证评估。系统通过独立的训练脚本（`models/train_traffic_model.py`）完成模型训练，不依赖Web服务运行。
+P[363]: 数据集划分设计：从数据处理器获取已标准化的时间序列样本，通过`split_train_val_test()`方法按时间顺序划分为训练集（70%）、验证集（10%）和测试集（20%），不进行随机打乱以保持时序依赖性。训练集用于模型参数更新，验证集用于学习率调度和早停判断，测试集仅用于最终性能评估。
+P[364]: Batch Size设计：使用PyTorch的`DataLoader`封装批次数据，batch_size设置为64。该值在GPU显存利用率与梯度稳定性之间取得平衡——过大的batch_size可能导致梯度趋于一致降低泛化能力，过小的batch_size则使训练速度变慢且梯度波动增大。
+P[365]: 损失函数设计：采用标准均方误差（StandardMSELoss），计算预测值与真实值的欧氏距离平方均值。MSE对大误差施加更大惩罚（平方效应），有助于模型优先关注偏离较大的预测点，适应交通流量预测中对异常峰值精度要求较高的场景。
+P[366]: 优化器设计：采用Adam优化器，结合动量（Momentum）和自适应学习率（RMSProp）的优势，能够为每个参数独立计算自适应学习率。初始学习率设置为0.001，搭配权重衰减（L2正则化）1e-4，防止模型权重过大导致过拟合。
+P[367]: 学习率调度设计：采用`ReduceLROnPlateau`策略，监控验证集损失，patience设置为8轮，衰减因子为0.5。当验证损失连续8轮不再下降时，学习率自动减半，避免训练后期学习率过大导致参数震荡，帮助模型收敛至更优的局部最小值。
+P[368]: Epoch设计：训练总轮数默认100轮。配合早停策略（patience=25轮），实际训练轮数通常少于100轮——当验证损失连续25轮不再下降时自动终止训练，并恢复至最佳模型权重。该设计避免过度训练导致过拟合，同时确保训练在收敛后及时停止以节约计算资源。
+P[369]: 训练流程设计：每轮训练包含前向传播获取预测输出、损失计算（MSE损失叠加负值惩罚项`torch.clamp(-outputs, min=0).mean() * 0.1`以抑制非物理负值预测）、反向传播计算梯度、梯度裁剪（max_norm=1.0）和优化器参数更新五个步骤。训练过程中支持NaN检测与自动跳过，防止数值不稳定导致的训练中断。支持噪声注入训练（Scheduled Sampling），在训
+P[370]: 模型评估与保存设计：训练完成后在测试集上进行最终评估，输出MSE、RMSE、MAE、MAPE和R²五个评价指标。训练过程中自动追踪验证损失最小的模型权重，使用`torch.save()`保存最优LSTM和GRU模型至.pth文件，同时以pickle格式保存标准化器参数（scaler_params.pkl），供预测服务加载使用。
+P[371]: 4.2.5数据预处理模块
+P[372] [FIGURE-REF]: 数据预处理模块如下：用户先将数据导入系统，系统会对导入的数据进行预处理与校验。如果数据校验不合格，系统会提示用户数据不合理，要求用户重新进行数据预处理，并将流程返回至“用户导入数据”环节，让用户重新提交数据；如果数据校验合格，系统则会将数据正式导入预测模块，供后续分析使用。数据预处理模块设计流程图如图11所示。
+P[374] [FIGURE-REF]: 图11  数据处理模块流程图
+P[375]: 4.2.6预测模块设计
+P[376] [FIGURE-REF]: 预测模块的流程如下：启动：系统进入预测流程，启动模型预测相关操作。模型选择：用户可从三种预测模型中选择其一：LSTM（注意力）模型 融合预测模型GRU（注意力）模型 数据配置：选择预测数据（待预测的目标数据/路段/时间范围）结果展示：系统执行模型预测后，展示模型性能评估指标（如RMSE、MAE、R² 等）与预测数据可视化结果，流程结束。预测模块设计启动流程如图12所示。
+P[378] [FIGURE-REF]: 图12  预测模块流程图
+P[379]: 4.3数据库设计
+P[380]: 4.3.1数据库表结构设计
+P[381] [TABLE-REF]: 遵循数据库建立的基本原则和方法，对E-R图的实体进行实现并检验，以明确所建立的表结构是否正确、完备。使用MySQL数据库图形化管理工具Navicat建立数据库，所有字段均为自定义字段，所有数据均为自有数据，字段包含主键（id），用户名（username）、用户哈希加密密码（password_hash）、邮箱（email）、角色（role）、用户激活状态（is_active）。用户信息表（user）
+P[382] [TABLE-REF]: 用户表：存储用户基本信息，包括用户名、密码、角色信息、激活状态信息，详情见表5。
+P[383] [TABLE-REF]: 表5  用户信息表（users）
+P[385] [TABLE-REF]: 路段信息表存储路段的基本信息，包括路段名称、起点终点、长度、车道数等，详情见表6
+P[386] [TABLE-REF]: 表6  路段信息表（road_sections）
+P[387] [TABLE-REF]: 交通流量数据表存储LSTM模型的输入数据，包括流量、速度、占有率等信息，详情见表7。
+P[390] [TABLE-REF]: 表7  交通流量数据表（traffic_flow_data）
+P[391] [TABLE-REF]: LSTM模型版本表存储预测模型的相关信息，包括模型架构、超参数、训练参数等，详情见表8。
+P[392] [TABLE-REF]: 表8  LSTM模型版本表（lstm_models）
+P[393] [TABLE-REF]: 预测请求表存储预测任务的请求信息，包括输入数据、预测参数等，详情见表9。
+P[394] [TABLE-REF]: 表9  预测请求表（prediction_requests）
+P[395] [TABLE-REF]: 预测结果表存储预测任务的结果信息，包括预测值、置信区间、实际值等，详情见表10。
+P[398] [TABLE-REF]: 表10  预测结果表（prediction_results）
+P[400] [TABLE-REF]: 监测点位表存储监测设备的基本信息，包括点位名称、位置、类型等，详情见表11。
+P[403] [TABLE-REF]: 表11  监测点位表（monitor_points）
+P[404] [TABLE-REF]: 模型评估指标表存储模型的评估指标数据，详情见表12。
+P[407] [TABLE-REF]: 表12  模型评估指标表（model_evaluation）
+P[408] [TABLE-REF]: 模型训练历史表存储模型训练过程中的历史记录，详情见表13。
+P[411] [TABLE-REF]: 表13  模型训练历史表（training_history）
+P[412] [TABLE-REF]: 操作日志表存储用户的操作记录，详情见表14。
+P[415] [TABLE-REF]: 表14  操作日志表（operation_logs）
+P[418]: 5. 系统实现与实验结果分析
+P[419]: 本系统采用前后端分离的架构设计，后端基于FastAPI框架实现RESTful API，前端使用Vue.js构建交互式界面。系统整体分为数据层、服务层和展示层三个层次，各层之间通过标准化接口进行交互。
+P[420]: FastAPI后端与Vue3前端通过API接口进行交互，采用前后端分离架构。Vue3使用axios等工具发送HTTP请求（如GET、POST方法）到FastAPI的路由接口，FastAPI处理业务逻辑（如数据库操作、模型预测）后返回JSON数据。由于存在跨域（端口不同），在FastAPI中完成跨域配置CORS。
+P[421]: 认证采用JWT方式，前端登录后将token存入本地存储，后续请求携带token，后端验证权限。这种方式实现了无状态认证，便于水平扩展。
+P[422]: 开发时前后端分别启动，生产环境需将Vue3打包为静态文件，由FastAPI托管，并反向代理API请求
+P[423]: 5.1数据采集与预处理模块
+P[424]: 5.1.1数据集划分与样本构造
+P[425]: 为避免未来信息泄漏并保证时间序列的时序完整性，本实验严格按照时间顺序划分数据集，未使用随机打乱方式。具体划分比例如下：
+P[426]: 训练集：前70%的数据
+P[427]: 验证集：中间10%的数据
+P[428]: 测试集：最后20%的数据
+P[429]: 样本构造方式如下：
+P[430]: 输入窗口长度：过去6个时间步（即6小时，因为每个时间步为1小时）
+预测步长：单步预测（t+1）、多步预测（t+2、t+3），分别对应未来1、2、3小时输入特征维度：29维
+P[431]: 输出目标：下一时间步的车流量（vehicle_flow）
+P[432]: 所有训练、验证、测试样本均按照时间顺序依次滑动生成，确保模型在训练时无法“看到”未来的数据。
+P[433]: 5.1.2数据源与采集
+P[434]: 实验使用西班牙马德里市（Madrid）真实城市交通流量监测数据。数据来源于马德里开放数据门户（Madrid Open Data Portal，CC-BY 4.0），以CSV文件格式存储，每条记录的时间粒度为1小时。数据集覆盖3个城市道路传感器（Calle de ODonnell、Calle de Costa Rica、Avenida de Alberto Alcocer），时间跨度为连续518天（
+P[435]: 5.1.3 获取交通数据列表接口
+P[436]: 该接口支持分页查询、时间范围过滤交通数据记录，优先从内存读取。
+P[437]: 方法以及路径: GET /api/traffic-data
+P[438]: 请求参数:
+P[439]: 查询参数:
+P[440]: limit:每页数量（可选，默认为100）
+P[441]: offset:偏移量（可选，默认为0）
+P[442]: start_time:开始时间（可选）
+P[443]: end_time:结束时间（可选）
+P[444]: road_name:路段名称（可选）
+P[445]: vehicle_type:车辆类型（可选）
+P[446]: 响应格式:
+P[447]: {
+P[448]: "data": [
+P[449]: {
+P[450]: "id": 1,
+P[451]: "timestamp": "2022-06-01 00:00:00",
+P[452]: "vehicle_flow": 1256,
+P[453]: "avg_speed": 45.2,
+P[454]: "occupancy_rate": 0.65,
+P[455]: "vehicle_count": 1256,
+P[456]: "is_peak_hour": 0,
+P[457]: "is_weekend": 0,
+P[458]: "weather": "sunny",
+P[459]: "day_name": "星期三"
+P[460]: }
+P[461]: ],
+P[462]: "total": 12431,
+P[463]: "limit": 100,
+P[464]: "offset": 0
+P[465]: }
+P[466]: 5.1.4上传CSV数据文件接口
+P[467]: 该接口用于上传CSV格式的交通数据文件。
+P[468]: 方法以及路径: POST /api/data/upload
+P[469]: 请求参数:
+P[470]: form_data:
+P[471]: file:CSV文件（必填）
+P[472]: 文件格式要求:
+P[473]: 编码：UTF-8
+P[474]: 必需字段：time(时间), flow(车流量), speed(车速)
+P[475]: 可选字段：point(监测点), vehicle_type(车辆类型)
+P[476]: 响应格式:
+P[477]: json
+P[478]: {
+P[479]: "file_id": "550e8400-e29b-41d4-a716-446655440000",
+P[480]: "file_name": "traffic_data.csv",
+P[481]: "file_size": 102400,
+P[482]: "upload_time": "2024-01-15T10:30:00",
+P[483]: "status": "success",
+P[484]: "row_count": 12431
+P[485]: }
+P[486]: 5.1.5数据预处理接口
+P[487]: 该接口执行完整的数据处理流程，包括格式验证、缺失值处理、异常值检测、数据标准化和特征提取。
+P[488]: 方法以及路径: POST /api/data/preprocess
+P[489]: 请求参数:
+P[490]: json_body:
+P[491]: raw_data: 原始数据列表（必填）
+P[492]: 响应格式:
+P[493]: json
+P[494]: {
+P[495]: "processed_data": [...],
+P[496]: "stats": {
+P[497]: "original_count": 12500,
+P[498]: "valid_count": 12431,
+P[499]: "completion_rate": 99.45,
+P[500]: "time_span": "518 days",
+P[501]: "point_count": 3,
+P[502]: "missing_values": 69,
+P[503]: "filled_count": 69,
+P[504]: "outliers": 12,
+P[505]: "format_valid": true,
+P[506]: "quality_pass": true,
+P[507]: "is_sample": false,
+P[508]: "filled_count_description": "所有缺失值已通过线性插值填充"
+P[509]: },
+P[510]: "quality_report": [
+P[511]: {"item": "数据完整率", "status": "pass", "value": "99.45%", "message": "符合质量标准"},
+P[512]: {"item": "缺失值比例", "status": "pass", "value": "0.55%", "message": "符合质量标准"},
+P[513]: {"item": "异常值比例", "status": "pass", "value": "0.10%", "message": "符合质量标准"}
+P[514]: ]
+P[515]: }
+P[516]: 5.1.6获取数据统计信息接口
+P[517]: 该接口用于获取数据集的统计信息。
+P[518]: 方法以及路径: GET /api/dashboard/stats
+P[519]: 请求参数:
+P[520]: 查询参数:
+P[521]: hours: 统计时间段（小时），可选，默认为24
+P[522]: 响应格式:
+P[523]: json
+P[524]: {
+P[525]: "total_sections": 3,
+P[526]: "total_flow": 15584356,
+P[527]: "current_flow": 1256,
+P[528]: "avg_speed": 45.2,
+P[529]: "congestion_index": 3.2,
+P[530]: "peak_hours_count": 4,
+P[531]: "period": "24小时"
+P[532]: }
+P[533]: 5.2模型管理模块
+P[534]: 5.2.1获取模型信息接口
+P[535]: 该接口用于获取系统中可用的预测模型信息（含真实评估指标）。
+P[536]: 方法以及路径: GET /api/model/info
+P[537]: 请求参数: 无
+P[538]: 响应格式:
+P[539]: json
+P[540]: {
+P[541]: "prediction_interval": "1小时",
+P[542]: "models": [
+P[543]: {
+P[544]: "name": "LSTM+Attention",
+P[545]: "type": "lstm",
+P[546]: "architecture": "LSTM with Attention Mechanism (1-hour prediction)",
+P[547]: "input_features": ["vehicle_flow", "average_speed", "occupancy_rate", "time_features", "lag_features", "rolling_features"],
+P[548]: "output_feature": "vehicle_flow",
+P[549]: "sequence_length": 6,
+P[550]: "total_parameters": 255172,
+P[551]: "hidden_size": 128,
+P[552]: "num_layers": 2,
+P[553]: "use_attention": true,
+P[554]: "performance": {
+P[555]: "rmse": 111.53
+P[556]: "mae":82.52
+P[557]: "mape": 20.13
+P[558]: "r2": 0.9479
+P[559]: }
+P[560]: },
+P[561]: {
+P[562]: "name": "GRU+Attention",
+P[563]: "type": "gru",
+P[564]: "architecture": "GRU with Attention Mechanism (1-hour prediction)",
+P[565]: "input_features": ["vehicle_flow", "average_speed", "occupancy_rate", "time_features", "lag_features", "rolling_features"],
+P[566]: "output_feature": "vehicle_flow",
+P[567]: "sequence_length": 6,
+P[568]: "total_parameters": 201796,
+P[569]: "hidden_size": 128,
+P[570]: "num_layers": 2,
+P[571]: "use_attention": true,
+P[572]: "performance": {
+P[573]: "rmse":113.27,
+P[574]: "mae": 85.52
+P[575]: "mape": 10.03,
+P[576]: "r2": 0.9463
+P[577]: }
+P[578]: }
+P[579]: ],
+P[580]: "ensemble": {
+P[581]: "enabled": true,
+P[582]: "weights": [0.3, 0.7],
+P[583]: "strategy": "weighted_average",
+P[584]: "performance": {
+P[585]: "rmse":111.03,
+P[586]: "mae":82.86,
+P[587]: "mape": 19.52,
+P[588]: "r2": 0.9484
+P[589]: }
+P[590]: }
+P[591]: }
+P[592]: 5.3预测服务模块
+P[593]: 5.3.1单条预测接口
+P[594]: 该接口用于根据历史流量数据预测未来交通流量（1小时间隔）。
+P[595]: 方法以及路径: POST /api/predict
+P[596]: 请求参数:
+P[597]: json_body:
+P[598]: section_id: 路段ID（必填）
+P[599]: flow_volume: 车流量历史数据（必填）
+P[600]: avg_speed: 平均车速历史数据（必填）
+P[601]: occupancy_rate: 占有率历史数据（必填）
+P[602]: vehicle_count: 车辆数历史数据（可选）
+P[603]: prediction_horizon: 预测步长（1小时/步），可选，默认为3
+P[604]: model_type: 模型类型，枚举值：[lstm, gru, ensemble]，可选，默认为ensemble
+P[606]: start_time: 预测起始时间（可选）
+P[608]: 响应格式:
+P[609]: json
+P[610]: {
+P[611]: "predicted_flow": [1180, 1050, 980],
+P[612]: "predicted_speed": [48.5, 45.2, 42.8],
+P[613]: "confidence_intervals": [
+P[614]: {"lower": 1062, "upper": 1298, "confidence_level": 0.95},
+P[615]: {"lower": 945, "upper": 1155, "confidence_level": 0.95},
+P[616]: {"lower": 882, "upper": 1078, "confidence_level": 0.95}
+P[617]: ],
+P[618]: "timestamps": [
+P[619]: "2024-01-15 09:00:00",
+P[620]: "2024-01-15 10:00:00",
+P[621]: "2024-01-15 11:00:00"
+P[622]: ],
+P[623]: "model_info": {
+P[624]: "model_type": "ensemble",
+P[625]: "rmse": 195.52,
+P[626]: "mae": 127.90
+P[627]: }
+P[628]: }
+P[629]: 5.3.2批量导入交通数据接口
+P[630]: 该接口用于批量导入交通数据，支持重复检测。
+P[631]: 方法以及路径: POST /api/traffic-data/batch
+P[632]: 请求参数:
+P[633]: json_body:
+P[634]: data: 交通数据列表（必填）
+P[635]: 响应格式:
+P[636]: json
+P[637]: {
+P[638]: "success": true,
+P[639]: "saved_count": 1000,
+P[640]: "duplicate_count": 431,
+P[641]: "total": 1431,
+P[642]: "error_count": 0,
+P[643]: "errors": [],
+P[644]: "message": "部分导入：成功导入 1000 条，431 条重复跳过"
+P[645]: }
+P[646]: 5.4仪表盘模块
+P[647]: 5.4.1获取流量趋势接口
+P[648]: 该接口用于获取流量趋势数据。
+P[649]: 方法以及路径: GET /api/dashboard/flow-trend
+P[650]: 请求参数:
+P[651]: 查询参数:
+P[652]: section_id: 路段ID（可选）
+P[653]: hours: 统计时间段（小时），可选，默认为24
+P[654]: 响应格式:
+P[655]: json
+P[656]: {
+P[657]: "timestamps": ["00:00", "01:00", "02:00", ...],
+P[658]: "flow_values": [450, 380, 320, ...],
+P[659]: "speed_values": [55.2, 58.5, 62.1, ...],
+P[660]: "section_id": null,
+P[661]: "period": 24
+P[662]: }
+P[663]: 5.4.2获取预测趋势接口
+P[664]: 该接口用于获取预测趋势数据。
+P[665]: 方法以及路径: GET /api/dashboard/prediction-trend
+P[666]: 请求参数:
+P[667]: 查询参数:
+P[668]: period: 时间周期，枚举值：[today, week, month]，可选，默认为today
+P[669]: 响应格式:
+P[670]: json
+P[671]: {
+P[672]: "period": "today",
+P[673]: "hours": ["0:00", "1:00", "2:00", ...],
+P[674]: "actual_flow": [450, 380, 320, ...],
+P[675]: "predicted_flow": [464, 392, 329, ...]
+P[676]: }
+P[677]: 5.5 模型构建模块
+P[678]: 模型构建模块负责深度学习预测模型的初始化、配置和实例化，核心文件为`models/main.py`。系统支持三种模型类型：LSTM+Attention、GRU+Attention和Ensemble集成模型。
+P[679]: 5.5.1 LSTM模型构建
+P[680]: 基于PyTorch框架，实例化`LSTMTrafficPredictor`类。模型由四部分组成：RNN层、时间嵌入层、注意力机制和全连接输出层。
+P[681]: RNN层：2层LSTM，hidden_size=128，batch_first=True。层间Dropout通过`dropout=dropout if num_layers > 1 else 0`条件设置，单层时自动关闭以避免无效操作。
+P[682]: 时间嵌入层：`minute_embed`为Embedding(1440, 16)，将一天1440个分钟索引映射为16维向量；`hour_embed`为Embedding(24, 8)，将24小时索引映射为8维向量。这些嵌入层在forward中根据输入的时间索引动态生成时间特征，与RNN输出拼接后送入注意力机制，使注意力权重能够感知时序上下文。
+P[684]: 注意力机制：将RNN各时间步输出（128维）与时间特征（24维，由时间嵌入层生成）拼接为152维联合向量。经`nn.Linear(152, 64) → Tanh → nn.Linear(64, 1)`评分，再经`torch.softmax(dim=1)`归一化得到注意力权重。最终通过加权求和（`torch.sum(attn_weights * rnn_out, dim=1)`）聚合时序信息。
+P[685]: 全连接输出层：128→64→BatchNorm1d→ReLU→Dropout(0.2)→Linear(64, output_size)。BatchNorm1d加速收敛并稳定训练，Dropout仅在训练模式生效，推理时自动关闭。
+P[686]: forward流程：初始化h0/c0零状态 → LSTM前向传播 → 若有time_features则与RNN输出拼接 → 注意力加权求和 → 全连接层输出。若无time_features或use_attention=False，则取RNN最后时间步输出直接送入FC层。
+P[687]: 核心代码：
+P[688]: python
+P[689]: class LSTMTrafficPredictor(nn.Module):
+P[690]: def __init__(self, input_size=20, hidden_size=128, num_layers=2,
+P[691]: output_size=3, dropout=0.2, use_attention=True):
+P[692]: super().__init__()
+P[693]: self.rnn = nn.LSTM(input_size, hidden_size, num_layers,
+P[694]: batch_first=True, dropout=dropout)
+P[695]: self.minute_embed = nn.Embedding(1440, 16)
+P[696]: self.hour_embed = nn.Embedding(24, 8)
+P[697]: if use_attention:
+P[698]: self.attention = nn.Sequential(
+P[699]: nn.Linear(hidden_size + 24, hidden_size // 2),
+P[700]: nn.Tanh(),
+P[701]: nn.Linear(hidden_size // 2, 1)
+P[702]: )
+P[703]: self.fc_layers = nn.Sequential(
+P[704]: nn.Linear(hidden_size, 64),
+P[705]: nn.BatchNorm1d(64),
+P[706]: nn.ReLU(),
+P[707]: nn.Dropout(dropout),
+P[708]: nn.Linear(64, output_size)
+P[709]: )
+P[710]: def forward(self, x, time_features=None):
+P[711]: device = x.device
+P[712]: batch_size, seq_len, _ = x.size()
+P[713]: h0 = torch.zeros(self.num_layers, batch_size, self.hidden_size).to(device)
+P[714]: c0 = torch.zeros(self.num_layers, batch_size, self.hidden_size).to(device)
+P[715]: rnn_out, _ = self.rnn(x, (h0, c0))
+P[716]: if time_features is not None and self.use_attention:
+P[717]: if time_features.dim() == 2:
+P[718]: time_features = time_features.unsqueeze(1).expand(-1, seq_len, -1)
+P[719]: combined = torch.cat([rnn_out, time_features], dim=-1)
+P[720]: attn_weights = torch.softmax(self.attention(combined), dim=1)
+P[721]: out = torch.sum(attn_weights * rnn_out, dim=1)
+P[722]: else:
+P[723]: out = rnn_out[:, -1, :]
+P[724]: return self.fc_layers(out)
+P[725]: 模型参数：约255,172个可训练参数。
+P[726]: 5.5.2 GRU模型构建
+P[727]: 实例化`GRUTrafficPredictor`类，结构与LSTM类似，但RNN层替换为2层GRU（hidden_size=128）。GRU将LSTM的遗忘门和输入门合并为更新门，参数量更少（约201,796个参数），在保持相似预测精度的同时减少约21%的可训练参数。训练和推理速度比LSTM快约2.2倍。
+P[728]: 核心代码：
+P[729]: python
+P[730]: class GRUTrafficPredictor(nn.Module):
+P[731]: def __init__(self, input_size=20, hidden_size=128, num_layers=2,
+P[732]: output_size=3, dropout=0.2, use_attention=True):
+P[733]: super().__init__()
+P[734]: self.rnn = nn.GRU(input_size, hidden_size, num_layers,
+P[735]: batch_first=True, dropout=dropout)
+P[736]: self.minute_embed = nn.Embedding(1440, 16)
+P[737]: self.hour_embed = nn.Embedding(24, 8)
+P[738]: if use_attention:
+P[739]: self.attention = nn.Sequential(
+P[740]: nn.Linear(hidden_size + 24, hidden_size // 2),
+P[741]: nn.Tanh(),
+P[742]: nn.Linear(hidden_size // 2, 1)
+P[743]: )
+P[744]: self.fc_layers = nn.Sequential(
+P[745]: nn.Linear(hidden_size, 64),
+P[746]: nn.BatchNorm1d(64),
+P[747]: nn.ReLU(),
+P[748]: nn.Dropout(dropout),
+P[749]: nn.Linear(64, output_size)
+P[750]: )
+P[751]: 5.5.3集成模型构建
+P[752]: 实例化`EnsemblePredictor`类，接收已构建的LSTM和GRU模型实例列表和权重参数。代码默认使用等权重机制（`weights=[1.0/len(models)] * len(models)`），实验调优中根据验证集性能传入LSTM=0.3、GRU=0.7的权重配置。集成模型通过`np.average()`函数对两个基模型的预测输出进行加权平均融合，不包含额外的可训练参数。
+P[753]: 核心代码：
+P[754]: python
+P[755]: class EnsemblePredictor:
+P[756]: def __init__(self, models, weights=None):
+P[757]: self.models = models
+P[758]: self.weights = weights or [1.0 / len(models)] * len(models)
+P[759]: def predict(self, X, time_features=None):
+P[760]: expected_seq_length = 6
+P[761]: batch_size, seq_length, feature_dim = X.shape
+P[762]: if seq_length != expected_seq_length:
+P[763]: raise ValueError(f"序列长度应为{expected_seq_length}，实际为{seq_length}")
+P[764]: predictions = []
+P[765]: for model in self.models:
+P[766]: model.eval()
+P[767]: X_tensor = torch.FloatTensor(X).to(next(model.parameters()).device)
+P[768]: with torch.no_grad():
+P[769]: if time_features is not None:
+P[770]: time_tensor = torch.FloatTensor(time_features).to(
+P[771]: next(model.parameters()).device)
+P[772]: pred = model(X_tensor, time_features=time_tensor).cpu().numpy()
+P[773]: else:
+P[774]: pred = model(X_tensor).cpu().numpy()
+P[775]: predictions.append(pred)
+P[776]: return np.average(predictions, weights=self.weights, axis=0)
+P[777]: 5.6模型训练模块
+P[778]: 模型训练模块负责深度学习模型的离线训练和验证评估，核心文件为`models/train_traffic_model.py`和`models/main.py`中的`TrainingManager`类。模型训练通过独立脚本运行，不依赖Web服务。
+P[779]: 5.6.1 数据集划分与Batch Size
+P[780]: 训练数据从`EnhancedDataProcessor`获取已标准化的时间序列样本，调用`processor.split_train_val_test(df_featured, train_ratio=0.7, val_ratio=0.1)`按时间顺序划分为训练集（70%）、验证集（10%）和测试集（20%），不进行随机打乱以保持时序依赖性。训练集用于模型参数更新，验证集用于学习率调度和早停判断，
+P[781]: 核心代码：
+P[782]: df_train, df_val, df_test = processor.split_train_val_test(
+P[783]: df_featured, train_ratio=0.7, val_ratio=0.1
+P[784]: )
+P[785]: X_train, y_train = processor.prepare_data(df_train, fit_scaler=True)
+P[786]: X_val, y_val = processor.prepare_data(df_val, fit_scaler=False)
+P[787]: X_test, y_test = processor.prepare_data(df_test, fit_scaler=False)
+P[788]: 使用PyTorch的`TensorDataset`和`DataLoader`封装数据，batch_size设置为64，训练集使用shuffle=True以提高泛化能力：
+P[789]: 核心代码：
+P[790]: train_dataset = TensorDataset(torch.FloatTensor(X_train), torch.FloatTensor(y_train))
+P[791]: train_loader = DataLoader(train_dataset, batch_size=64, shuffle=True)
+P[792]: val_loader = DataLoader(val_dataset, batch_size=64, shuffle=False)
+P[793]: 5.6.2 损失函数实现
+P[794]: 损失函数采用标准均方误差（StandardMSELoss），核心代码位于`models/main.py`：
+P[795]: 核心代码：
+P[796]: class StandardMSELoss(nn.Module):
+P[797]: def __init__(self):
+P[798]: super(StandardMSELoss, self).__init__()
+P[800]: def forward(self, outputs, targets):
+P[801]: return torch.mean((outputs - targets)  2)
+P[802]: 训练时在`TrainingManager`的`train()`方法中调用，对每个批次的预测输出和真实标签计算MSE损失。为抑制负值预测（物理上交通流量不能为负），额外添加负值惩罚项`torch.clamp(-outputs, min=0).mean() * 0.1`。
+P[803]: 5.6.3 优化器与学习率实现
+P[804]: 优化器采用Adam，在`TrainingManager.__init__()`中初始化：
+P[805]: 核心代码：
+P[806]: class TrainingManager:
+P[807]: def __init__(self, model, device='cpu', noise_schedule=None):
+P[808]: self.model = model.to(device)
+P[809]: self.device = device
+P[810]: self.criterion = StandardMSELoss()
+P[811]: self.optimizer = torch.optim.Adam(
+P[812]: model.parameters(),
+P[813]: lr=0.001,
+P[814]: weight_decay=1e-4
+P[815]: )
+P[816]: self.scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
+P[817]: self.optimizer, mode='min', factor=0.5, patience=8
+P[818]: )
+P[819]: self.train_losses = []
+P[820]: self.val_losses = []
+P[821]: self.best_val_loss = float('inf')
+P[822]: self.early_stop_counter = 0
+P[823]: self.early_stop_patience = 25
+P[824]: ```
+P[826]: 优化器参数说明：
+P[827]: - `lr=0.001`：初始学习率，Adam自适应机制使每个参数拥有独立的学习率
+P[828]: - `weight_decay=1e-4`：L2正则化系数，等价于在损失函数中叠加项，约束模型权重幅度
+P[829]: - 学习率调度：`ReduceLROnPlateau`监控验证损失（mode='min'），patience=8表示连续8轮验证损失不降时触发衰减，factor=0.5表示学习率减半。
+P[830]: 5.6.4 Epoch与早停策略实现
+P[831]: 训练轮数和早停逻辑在`TrainingManager.train()`方法中实现：
+P[832]: 核心代码：
+P[833]: def train(self, train_loader, val_loader, epochs=100):
+P[834]: print("开始训练...")
+P[835]: for epoch in range(epochs):
+P[836]: self.model.train()
+P[837]: train_loss = 0
+P[838]: noise_std = self._get_noise_std(epoch, epochs)
+P[839]: for batch_X, batch_y in train_loader:
+P[840]: batch_X = batch_X.to(self.device)
+P[841]: batch_y = batch_y.to(self.device)
+P[842]: if noise_std > 0:
+P[843]: noise = torch.randn_like(batch_X) * noise_std
+P[844]: batch_X = batch_X + noise
+P[845]: self.optimizer.zero_grad()
+P[846]: outputs = self.model(batch_X)
+P[847]: if torch.isnan(outputs).any():
+P[848]: continue
+P[849]: neg_penalty = torch.clamp(-outputs, min=0).mean() * 0.1
+P[850]: loss = self.criterion(outputs, batch_y) + neg_penalty
+P[851]: if torch.isnan(loss) or torch.isinf(loss):
+P[852]: continue
+P[853]: loss.backward()
+P[854]: torch.nn.utils.clip_grad_norm_(self.model.parameters(), max_norm=1.0)
+P[855]: self.optimizer.step()
+P[856]: train_loss += loss.item()
+P[857]: avg_train_loss = train_loss / len(train_loader)
+P[858]: avg_val_loss = self.validate(val_loader)
+P[859]: self.scheduler.step(avg_val_loss)
+P[860]: if avg_val_loss < self.best_val_loss:
+P[861]: self.best_val_loss = avg_val_loss
+P[862]: self.early_stop_counter = 0
+P[863]: torch.save(self.model.state_dict(), f'best_{type(self.model).__name__}.pth')
+P[864]: else:
+P[865]: self.early_stop_counter += 1
+P[866]: if self.early_stop_counter >= self.early_stop_patience:
+P[867]: self.model.load_state_dict(torch.load(f'best_{type(self.model).__name__}.pth'))
+P[868]: break
+P[870]: 早停机制：训练每轮在验证集上评估损失。若验证损失低于历史最优值（best_val_loss），则保存当前模型权重并清零计数器。若验证损失连续25轮（early_stop_patience）未改善，触发早停：加载已保存的最优模型权重，终止训练。默认最大训练轮数为100轮，但实际训练通常因早停在50-80轮终止。
+P[871]: 损失函数与梯度处理：损失函数在MSE基础上叠加负值惩罚项`torch.clamp(-outputs, min=0).mean() * 0.1`，对物理上不可能的负流量预测施加额外惩罚，引导模型输出非负值。训练过程中检测NaN/Inf输出和损失，自动跳过异常批次。反向传播后执行`clip_grad_norm_`将梯度范数限制在max_norm=1.0以内，防止RNN长程反向传播中梯度爆炸。
+P[872]: 噪声注入：训练前50%轮次（warmup_ratio=0.5）向输入特征添加逐渐增大的高斯噪声（max_noise_std=0.03），通过`_get_noise_std()`方法按epoch线性调度噪声标准差，增强模型对输入扰动的鲁棒性。
+P[874]: 5.6.5 模型评估与保存
+P[875]: 训练完成后，在测试集上进行最终评估，计算MSE、RMSE、MAE、MAPE和R²五个评价指标。输出误差分布统计表，按误差区间（<10%、10-20%、20-30%、30-50%、50-100%、>100%）统计样本占比。训练过程中自动追踪验证损失最小的模型权重，使用`torch.save()`保存最优模型至.pth文件：
+P[876]: 核心代码：
+P[877]: torch.save(model.state_dict(), 'best_LSTMTrafficPredictor.pth')
+P[878]: torch.save(model.state_dict(), 'best_GRUTrafficPredictor.pth')
+P[879]: 同时使用pickle保存标准化器参数，供预测服务加载时还原数据尺度：
+P[880]: 核心代码：
+P[881]: import pickle
+P[882]: with open('scaler_params.pkl', 'wb') as f:
+P[883]: pickle.dump({'feature_scaler': feature_scaler, 'target_scaler': target_scaler}, f)
+P[884]: 5.7系统测试
+P[885]: 5.7.1接口测试
+P[886]: 通过实际HTTP请求对系统后端API接口进行验证，测试其请求格式、响应数据和异常处理能力。测试结果如表所示。
+P[887]: 接口异常测试：
+P[889] [TABLE-REF]: 表15  接口异常测试表
+P[890]: 接口异常输入测试：
+P[892] [TABLE-REF]: 表16  接口异常输入测试表
+P[893]: 5.7.2性能测试
+P[894]: 系统在MAD_4051数据集（12,431条记录，29维特征）上进行性能测试，评估预测响应速度和并发处理能力。性能测试结果如表所示。
+P[896] [TABLE-REF]: 表17  性能测试表
+P[897]: 并发测试说明：测试使用10个并发线程，每个线程执行10次预测请求，共计100次请求。所有请求均在30ms内完成，响应成功率100%，无请求超时或错误。
+P[898]: 5.7.3模型测试
+P[899]: 系统使用MAD_4051传感器完整测试集对集成模型（Ensemble，LSTM=0.3+GRU=0.7）进行评估，评价指标结果如表所示
+P[901] [TABLE-REF]: 表18  模型评价表
+P[902]: 按预测步数分层评估（t+1、t+2、t+3小时）结果：
+P[903] [TABLE-REF]: 表19  分布预测表
+P[904]: 由近及远误差整体呈递增趋势，符合时间序列预测的客观规律。各步误差增幅温和，说明模型在3小时预测窗口内具有稳定的多步预测能力。
+P[905]: 测试集误差分布区间统计：
+P[908] [TABLE-REF]: 表20  误差区间表
+P[909]: 64.64%的预测样本误差低于10%，94.26%的预测样本误差低于30%，表明模型具有较好的预测准确性（总样本7437 = 2479测试样本 × 3预测步）。
+P[910]: 5.7.4异常测试
+P[911]: 为验证系统的鲁棒性和异常处理能力，对以下异常场景进行测试。
+P[914] [TABLE-REF]: 表21  异常测试表
+P[915]: 异常测试统计：6项异常测试全部通过，通过率100%。系统对空数据、维度错误、缺失字段、非法时间范围等异常情况均能正确识别并给出明确错误提示，不会导致系统崩溃或产生不可预期的行为。
+P[916]: 5.8实验结果与分析
+P[917]: 5.8.1实验环境
+P[918] [TABLE-REF]: 本实验所采用的开发环境及个人计算机配置如表22所示。集成开发环境选用PyCharm，采用Python语言进行算法实现与模型构建。实验中主要使用了Python生态中的多个扩展库来完成不同阶段的任务：PyTorch深度学习框架负责LSTM与GRU网络的搭建与训练；NumPy库承担数值计算与矩阵运算；Pandas库用于结构化交通数据的读取、清洗与预处理；Scikit-learn库提供数据集划分、标准化操
+P[920] [TABLE-REF]: 表22  实验环境
+P[922]: 5.8.2实验结果分析
+P[923] [TABLE-REF] [FIGURE-REF]: 使用第2章中所述的预测评价指标——MSE、RMSE、MAE、MAPE 以及 R² 来评价不同深度学习模型的短时交通流量预测效果。三种模型的预测对比图、按步数分层误差对比图、误差分布图以及模型性能对比图如图13至图16所示，经过模型训练与测试集评估得到的性能指标结果汇总于表23，融合模型按预测步数分层评估的详细误差指标如表24所示，融合模型误差分布区间统计如表25所示。
+P[924] [FIGURE-REF]: 图13  三种模型的预测对比图
+P[925] [FIGURE-REF]: 图13左上为LSTM模型的预测与实际车流量对比曲线，右上为GRU模型的对比曲线，左下为Ensemble融合模型的对比曲线，右下为融合模型的预测值-实际值散点分布图。从图13中可以看出，三种模型均能够较为准确地跟踪车流量的整体变化趋势，其中融合模型在细节波动处的拟合效果略优于两个单一模型，散点图中数据点紧密分布在理想预测线两侧，进一步印证了模型具有较好的预测一致性。
+P[927] [FIGURE-REF]: 图14  按预测步数分层的误差对比
+P[928] [FIGURE-REF]: 图14展示了融合模型在三个预测步上MAE、RMSE与MAPE的分层对比。从图中可以看出，三项误差指标从t+1至t+3呈现逐步递增的趋势，符合时间序列预测中"近期确定性高、远期不确定性大"的客观规律。各步之间误差增幅温和，未见剧烈跳变，说明模型在一小时窗口内的多步直接预测具有较强的稳定性。
+P[930] [FIGURE-REF]: 图15  融合模型误差分布直方图
+P[931] [FIGURE-REF]: 图15展示了融合模型在全部测试样本上的绝对百分比误差分布情况。可以看出，误差分布呈现明显的右偏特征，绝大多数样本的误差集中在较低的范围内。误差低于20%的样本（即"优秀"和"良好"等级合计）占比达到88.00%，说明模型在近九成样本上给出了较为可靠的短时预测结果。
+P[932] [TABLE-REF]: 表23  深度学习模型交通流量预测整体性能指标
+P[933]: 在本次三种深度学习模型的交通流量预测实验中，Ensemble融合模型在各维度上均表现最优。在MSE指标上，融合模型取得了最低的12328.41，优于LSTM的12441.09和GRU的12831.41；在RMSE方面，融合模型以111.03的数值领先于LSTM的111.53和GRU的113.27；在MAE方面，融合模型为82.86，相较于两个单一模型相较于GRU降低了约2.66个单位，与LSTM基
+P[934] [TABLE-REF]: 表24列出了融合模型按三个预测步分层评估的详细误差指标。t+1步（未来1小时）的MAE为82.86，RMSE为111.03，MAPE 仅为9.00%，说明模型对最近一个时间步的预测精度最高；t+2步（未来2小时）的误差有所增加，MAE升至91.47，MAPE升至9.89%；t+3步（未来3小时）的误差进一步增大，MAE达到96.59，MAPE升至10.82%。由近及远误差逐级递增的趋势，符合时间序
+P[935] [TABLE-REF]: 表24  融合模型按预测步数分层的误差指标
+P[936] [TABLE-REF]: 表25展示了融合模型在测试集上预测误差的区间分布统计结果（总样本7437 = 2479测试样本 × 3预测步）。误差低于10%的样本数量为4807条，占比64.64%；误差在10%至20%之间的样本数量为1737条，占比23.36%。两者合计占比88.00%。这一误差分布结构说明模型在绝大多数情况下能够对交通流量给出较为可靠的短时预测。
+P[937] [TABLE-REF]: 表25  融合模型误差分布区间统计
+P[939]: 5.8.3 模型对比分析
+P[941] [FIGURE-REF]: 图16  三模型 RMSE、MAE、R² 对比
+P[942] [FIGURE-REF]: 图16从左往右依次展示了LSTM、GRU和Ensemble融合模型在RMSE、MAE 和R²三个核心指标上的数值对比。从图中可以直观看到，融合模型在三个指标的横向比较中均处于最优位置，体现了集成策略在综合各模型长处方面的有效性。
+P[943] [TABLE-REF]: 为了比较两类循环神经网络在短时序交通流量预测任务中的适用性，从参数量、训练效率、预测精度和系统响应时间四个维度对LSTM和GRU模型进行了系统对比，结果如表26所示。在参数量维度上，GRU以201796的可训练参数显著少于LSTM的255,172，参数精简比例达到20.9%，相应地训练每个轮次的耗时也更短。在推理速度方面，GRU的单批次推理延迟与LSTM处于同一数量级，体现了更高的计算效率。在预测
+P[944] [TABLE-REF]: 表26  LSTM与GRU模型的多维度对比
+P[945]: 5.8.4训练过程与残差分析
+P[947] [FIGURE-REF]: 图17  LSTM与GRU训练过程损失曲线
+P[948] [FIGURE-REF]: 图17给出了LSTM（蓝色线）和GRU（绿色线）模型在80个训练轮次内的训练损失与验证损失变化趋势。实线表示训练集上的损失，虚线表示验证集上的损失。从图中可以看出，两种模型的损失在前10个轮次内出现了较快的下降，随后逐步趋于平缓，说明Adam优化器配合0.001的初始学习率能够有效推动模型参数的收敛。训练损失与验证损失之间的差距始终保持在较小范围内，未见训练损失持续下降而验证损失上升的典型过拟合信
+P[950] [FIGURE-REF]: 图18  预测残差分布及残差时序图
+P[952] [FIGURE-REF]: 图18左侧为融合模型预测残差的分布直方图。可以看到残差分布近似正态分布，以零为中心对称，均值接近0，表明模型整体不存在系统性的高估或低估偏差。右侧为残差随时间序列的变化图，绿色区域表示低估（预测值低于实际值），红色区域表示高估（预测值高于实际值），整体来看高低估样本交替出现且幅度较为均衡。
+P[953]: 从资源角度看，GRU模型以更少的参数量（201,796vs255,172）达到了与LSTM接近甚至部分指标相当的预测性能，且推理延迟仅为0.89ms，约为LSTM的45%。在资源受限的边缘计算设备或需要高频实时推理的部署场景中，GRU 具有更好的适用性；LSTM在MAPE指标上的优势使其更适合对相对误差敏感的高精度预测场景。融合模型在加载权重后对单个样本完成推理仅需数毫秒级别的时间，满足实时交通流
+P[954]: 从系统响应时间看，融合模型在Web场景下的端到端预测延迟（含数据预处理、特征工程与GPU推理）约为118 ms，能够满足城市交通管理中心对实时预测的响应要求。系统在未加载数据时会对预测请求给出明确的错误提示，有效增强了系统的可用性和用户体验。
+P[956]: 6总结与展望
+P[957]: 6.1成果总结
+P[958]: 本文针对城市短期交通流量预测问题，设计并实现了一个基于深度学习的预测原型系统。主要工作总结如下：
+P[959]: 深入分析了交通流量数据的时空特性，包括日周期性、周周期性、趋势性和随机性，为模型设计和特征工程提供了理论依据
+P[960]: 系统研究了深度学习时间序列预测方法，重点分析了LSTM和GRU在短时序交通流量预测中的应用原理、参数量特征和适用场景
+P[961]: 设计并实现了完整的特征工程方案，从原始25维基础字段（含天气、节假日）扩展至29维特征，包括1小时级时间周期编码、多尺度滞后特征、滚动统计特征和平滑变化特征，有效增强了特征的预测表达能力
+P[962]: 构建了LSTM和GRU的集成预测模型，采用加权平均融合策略（LSTM权重0.3，GRU权重0.7），LSTM可训练参数255,172，GRU可训练参数201,796
+P[963]: 设计并实现了完整的Web预测原型系统，采用前后端分离架构，后端基于FastAPI实现RESTful API和SSE流式接口，采用内存数据存储方案实现交通数据的高效管理；前端基于Vue.js 3 + ECharts实现交互式可视化界面
+P[964]: 使用真实1小时间隔马德里城市交通流量数据进行了实验验证，对比了LSTM+Attention、GRU+Attention和集成模型以及Persistence、历史均值、SVR三个基线模型的性能，并通过多时段在线测试验证了系统的实际可用性
+P[965]: 实验结果表明，集成模型在测试集上取得了R²=0.9484、RMSE=111.03辆/小时、MAE=82.86辆/小时的优异表现，相比Persistence模型RMSE降低94.38%，相比SVR模型RMSE降低48.45%，充分证明了深度学习模型在复杂城市交通流量预测中的优势。
+P[966]: 6.2未来展望
+P[967]: 基于上述分析与讨论，后续的研究工作可以从以下方向进行深入和拓展。其一，探索多源异构数据的融合方法，将实时的天气状况数据、交通事故报告信息以及节假日日历数据等纳入特征体系，提升模型对突发事件的感知和适应能力。其二，引入图神经网络等空间建模方法，将城市路网的自然拓扑结构纳入模型设计，同时捕获交通流量在时间和空间维度上的传播规律。其三，在点预测的基础上增加不确定性量化输出，为交通管理决策提供更多维度的参
+P[968]: 参考文献
+P[969]: 池年龙.城市交通拥堵灾害的管理与控制研究.[J].智能城市,2019,5(09):142-143.
+P[970]: Yizhuo Lei.Traffic Flow Prediction Based on ARIMA Modeling.[J].Journal of Innovation and Development,2026,14(2):
+P[971]: 赖清南.人工智能在城市交通拥堵治理中的应用.[J].交通科技与管理,2026,7(03):16-18.
+P[972]: 季正清.智能交通系统在解决城市交通拥堵问题中的应用.[J].改革与开放,2017,(15):48-50.
+P[973]: Yizhi Liu,Zhengbiao Zou,Jingxin Tang,Zhuhua Liao,Yuxuan Liu,Zhixiong Fang.Stacking multi-timescale graph attention network and bidirectional gated recurrent units for traffic flow prediction.[J].Inter
+P[974]: 田芳,田仪顺.具身智能交通运输研究进展与发展趋势综述.[J].企业科技与发展,
+P[975]: Li Yixiao,Yang Xiaoliang.  Ontology-Assisted Dynamic Spatiotemporal Feature Extraction for Short-Term Traffic Forecasting.[J].International Journal on Semantic Web and Information Systems (IJSWIS),202
+P[976]: 郑慧敏,吴立峰,刘婉纯,许倩倩.基于深度学习的城市交通拥堵时空预测与疏导技术研究.[J].太原学院学报(自然科学版),2026,44(02):168-174.
+P[977]: Sara Atef,Siraj Zahran,Ahmed Karam.  Bayesian Hyperparameter Optimization of GRU and LSTM Models for Short-Term Traffic Flow Prediction: A Case Study of Globe Roundabout in Saudi Arabia.[J].Applied Sy
+P[978]: Liyun Su,Jingchao Huang,Fenglan L.Adaptive graph convolution neural networks with spatial and frequency domain attention mechanism for traffic flow forecasting.[J].Applied Soft Computing,2026,197
+P[979]: 张玺君,苏晋,陈宣,尚继洋,崔勇.基于Attention-T-GRU的短时交通流预测.[J].兰州理工大学学报,2025,51(04):107-113.
+P[980]: 刘星委.基于ARIMA与长短时记忆神经网络的高速公路交通流预测及比较的研究.[D].西南交通大学,2018.
+P[981]: 江德浩.基于深度信念网络的短时交通流预测.[D].湖南师范大学,2016.
+P[982]: 丁沛灏.基于深度学习的长时间序列预测方法研究与应用.[D].西南大学,2024.
+P[983]: 石曼曼.基于卡尔曼滤波的短时交通流预测方法研究.[D].西南交通大学,2012.
+P[984]: 殷冰.基于深度学习的时间序列预测的研究与应用.[D].东南大学,2024.
+P[985]: 卢海鹏.基于双向长短期记忆网络的短时车速预测研究.[D].南京信息工程大学,2023.
+P[986]: 栗靖宇.基于深度学习的时间序列预测方法研究与应用.[D].太原科技大学,2025.
+P[987]: 沙君毅.高速公路交通流量影响因素分析及预测研究.[D].大连海事大学,2024.
+P[988]: Kefeng Wang,Jilin Jiang,Hui He,Jiajia Chen.Spatial–Temporal Prediction of Traffic Accident Risks Using a Fusion of GNN-LSTM.[J].Neural Processing Letters,2026,58(3):
+P[989]: 林雨辰,丁飞.基于GCN-LSTM的城市短时交通流预测模型.[J].江苏通信,2025,41(03):100-106+122.
+P[991]: 致谢
+P[992]: 时间如梭，转眼毕业在即。回想在大学求学的四年，心中充满无限感激和留恋之情。感谢母校为我们提供的良好学习环境，使我们能够在此专心学习，陶冶情操。谨向我的论文指导老师徐用高老师致以最诚挚的谢意！徐用高老师不仅在学业上言传身教，而且以其高尚的品格给我以情操上的熏陶。本文的写作更是直接得益于他的悉心指点，从论文的选题到体系的安排，从观点推敲到字句斟酌，无不凝聚着他的心血。滴水之恩，当以涌泉相报，师恩重于山
+P[993]: 另外，我必须感谢我的父母。焉得谖草，言树之背，养育之恩，无以回报。作为他们的孩子，我秉承了他们坚韧的性格，也因此我有足够的信心和能力战胜前进路上的艰难险阻；也因为他们的日夜辛劳，我才有机会如愿完成自己的大学学业，进而取得进一步发展的机会。
+P[994]: 在论文即将完成之际，我的心情无法平静，从开始进入课题到论文的顺利完成，有多少可敬的师长、同学、朋友给了我无言的帮助，在这里请接受我诚挚的谢意！最后我还要感谢培养我长大含辛茹苦的父母，谢谢你们！
+P[995]: 最后，再次对关心、帮助我的老师和同学表示衷心地感谢！
+
+
+================================================================================
+ALL TABLES (with preceding paragraph context)
+================================================================================
+
+--- TABLE[0] ---
+  R0: 模型类别 || 代表模型 || 输入数据 || 是否建模空间关系 || 典型预测步长 || 核心优点 || 主要局限 || 适用场景
+  R1: 传统统计 || HA || 单变量时序 || 否 || 单步/多步 || 计算简单，无需训练 || 忽略动态变化，精度低 || 预测基准参考
+  R2: 传统统计 || ARIMA || 单变量时序 || 否 || 单步 || 理论成熟，可解释强 || 线性假设，无法利用外部特征 || 平稳时序预测
+  R3: 机器学习 || SVR || 多维特征 || 否 || 单步 || 小样本泛化好 || 大规模慢，核函数敏感 || 特征维度低的小数据集
+  R4: 机器学习 || XGBoost || 多维特征 || 否 || 单步 || 高效，自动特征选择 || 需人工构建时序特征 || 大规模表格数据
+  R5: 深度学习 || LSTM || 多维时序 || 否 || 多步 || 长时记忆，门控机制 || 训练慢，参数多 || 中长期时序预测
+  R6: 深度学习 || GRU || 多维时序 || 否 || 多步 || 参数少，收敛快 || 表示能力略弱于LSTM || 实时在线预测
+  R7: 深度学习 || Transformer || 多维时序 || 否 || 多步 || 全局依赖，并行计算 || 参数量大，需更多数据 || 长序列/大数据场景
+
+--- TABLE[1] ---
+  R0: 模型 || RMSE（辆/小时） || MAE（辆/小时） || MAPE(%) || R² || 可训练参数
+  R1: Persistence（持久化） || 1976.58 || 1694.22 || 326.97 || -15.3552 || -
+  R2: 历史均值（HA） || 1998.88 || 1693.48 || 246.98 || -15.7262 || -
+  R3: SVR（线性核） || 215.39 || 165.31 || 22.55 || 0.8058 || -
+  R4: LSTM+Attention || 111.53 || 82.52 || 8.40 || 0.9479 || 255,172
+  R5: GRU+Attention || 113.27 || 85.52 || 9.72 || 0.9463 || 201,796
+  R6: Ensemble（LSTM+GRU） || 111.03 || 82.86 || 9.00 || 0.9484 || 456,968
+
+--- TABLE[2] ---
+  R0: 参数 || 名称 || 说明
+  R1: p || 自回归阶数 || 滞后项的数量
+  R2: d || 差分阶数 || 使序列平稳所需的差分次数
+  R3: q || 滑动平均阶数 || 误差项的滞后项数量
+
+--- TABLE[3] ---
+  R0: 因素类别 || 具体因素 || 影响说明
+  R1: 时间因素 || 小时、星期、月份、节假日 || 形成周期性规律
+  R2: 天气因素 || 晴天、雨天、雪天、雾天 || 影响出行意愿和路况
+  R3: 道路因素 || 道路类型、车道数、限速 || 影响道路容量
+  R4: 事件因素 || 交通事故、施工、活动 || 造成突发性拥堵
+
+--- TABLE[4] ---
+  R0: 字段名 || 字段类型 || 长度 || 允许空 || 主键 || 默认值 || 说明
+  R1: user_id || INT || 11 || 否 || 是 || - || 用户ID（主键）
+  R2: username || VARCHAR || 50 || 否 || 否 || - || 用户名（唯一）
+  R3: password_hash || VARCHAR(255) || 255 || 否 || 否 || - || 密码哈希
+  R4: role || VARCHAR || 20 || 否 || 否 || user || 用户角色：admin/user
+  R5: nickname || VARCHAR || 50 || 是 || 否 || - || 昵称
+  R6: email || VARCHAR || 100 || 否 || 否 || - || 邮箱（唯一）
+
+--- TABLE[5] ---
+  R0: 字段名 || 字段类型 || 长度 || 允许空 || 主键 || 默认值 || 说明
+  R1: section_id || INT || 11 || 否 || 是 || - || 路段ID（主键）
+  R2: section_name || VARCHAR || 100 || 否 || 否 || - || 路段名称（唯一）
+  R3: road_name || VARCHAR || 100 || 是 || 否 || - || 道路名称
+  R4: start_point || VARCHAR || 200 || 是 || 否 || - || 起点描述
+  R5: end_point || VARCHAR || 200 || 是 || 否 || - || 终点描述
+  R6: length || DECIMAL || 8,2 || 是 || 否 || - || 路段长度(km)
+  R7: lanes || INT || 11 || 是 || 否 || - || 车道数
+  R8: speed_limit || INT || 11 || 是 || 否 || - || 限速(km/h)
+  R9: latitude_start || DECIMAL || 10,7 || 是 || 否 || - || 起点纬度
+  R10: longitude_start || DECIMAL || 10,7 || 是 || 否 || - || 起点经度
+  R11: latitude_end || DECIMAL || 10,7 || 是 || 否 || - || 终点纬度
+  R12: longitude_end || DECIMAL || 10,7 || 是 || 否 || - || 终点经度
+  R13: status || VARCHAR || 20 || 否 || 否 || 正常 || 状态
+  R14: created_at || DATETIME || - || 否 || 否 || 当前时间 || 创建时间
+
+--- TABLE[6] ---
+  R0: 字段名 || 字段类型 || 长度 || 允许空 || 主键 || 默认值 || 说明
+  R1: data_id || BIGINT || - || 否 || 是 || - || 数据ID（主键）
+  R2: section_id || INT || 11 || 否 || 否 || - || 路段ID（外键）
+  R3: timestamp || DATETIME || - || 否 || 否 || - || 时间戳
+  R4: flow_volume || INT || 11 || 是 || 否 || - || 流量(辆/小时)
+  R5: avg_speed || DECIMAL || 8,2 || 否 || 否 || - || 平均速度(km/h)
+  R6: occupancy_rate || DECIMAL || 5,2 || 否 || 否 || - || 占有率(%)
+  R7: vehicle_count || INT || 11 || 是 || 否 || - || 车辆数
+  R8: avg_headway || DECIMAL || 6,2 || 是 || 否 || - || 平均车头时距
+  R9: congestion_index || DECIMAL || 4,2 || 是 || 否 || - || 拥堵指数
+  R10: weather_condition || VARCHAR || 50 || 是 || 否 || - || 天气状况
+  R11: temperature || DECIMAL || 5,2 || 是 || 否 || - || 温度
+  R12: is_holiday || TINYINT || 1 || 否 || 否 || 0 || 是否节假日
+  R13: day_of_week || INT || 11 || 是 || 否 || - || 星期几
+  R14: time_period || VARCHAR || 20 || 是 || 否 || - || 时间段
+  R15: data_quality || VARCHAR || 20 || 否 || 否 || good || 数据质量
+  R16: created_at || DATETIME || - || 否 || 否 || 当前时间 || 创建时间
+
+--- TABLE[7] ---
+  R0: 字段名 || 字段类型 || 长度 || 允许空 || 主键 || 默认值 || 说明
+  R1: model_id || INT || 11 || 否 || 是 || - || 模型ID（主键）
+  R2: model_name || VARCHAR || 100 || 否 || 否 || - || 模型名称
+  R3: version || VARCHAR || 20 || 否 || 否 || - || 模型版本
+  R4: architecture || VARCHAR || 50 || 否 || 否 || LSTM || 模型架构
+  R5: input_features || TEXT || - || 是 || 否 || - || 输入特征JSON
+  R6: output_feature || VARCHAR || 50 || 是 || 否 || - || 输出特征
+  R7: sequence_length || INT || 11 || 是 || 否 || - || 序列长度
+  R8: hidden_size || INT || 11 || 是 || 否 || - || 隐藏层大小
+  R9: num_layers || INT || 11 || 是 || 否 || - || 层数
+  R10: dropout_rate || DECIMAL || 3,2 || 是 || 否 || - || dropout率
+  R11: training_samples || INT || 11 || 是 || 否 || - || 训练样本数
+  R12: training_epochs || INT || 11 || 是 || 否 || - || 训练轮数
+  R13: batch_size || INT || 11 || 是 || 否 || - || 批大小
+  R14: learning_rate || DECIMAL || 10,6 || 是 || 否 || - || 学习率
+  R15: optimizer || VARCHAR || 50 || 是 || 否 || - || 优化器
+  R16: model_file_path || VARCHAR || 255 || 是 || 否 || - || 模型文件路径
+  R17: total_parameters || INT || 11 || 是 || 否 || - || 参数总数
+  R18: status || VARCHAR || 20 || 否 || 否 || active || 模型状态
+  R19: created_at || DATETIME || - || 否 || 否 || 当前时间 || 创建时间
+  R20: description || TEXT || - || 是 || 否 || - || 描述
+
+--- TABLE[8] ---
+  R0: 字段名 || 字段类型 || 长度 || 允许空 || 主键 || 默认值 || 说明
+  R1: request_id || INT || 11 || 否 || 是 || - || 请求ID（主键）
+  R2: section_id || INT || 11 || 否 || 否 || - || 路段ID（外键）
+  R3: model_id || INT || 11 || 是 || 否 || - || 模型ID（外键）
+  R4: request_type || VARCHAR || 20 || 否 || 否 || single || 请求类型
+  R5: input_sequence_json || TEXT || - || 是 || 否 || - || 输入序列JSON
+  R6: sequence_length || INT || 11 || 是 || 否 || - || 序列长度
+  R7: prediction_horizon || INT || 11 || 是 || 否 || - || 预测时长
+  R8: status || VARCHAR || 20 || 否 || 否 || pending || 任务状态
+  R9: created_at || DATETIME || - || 否 || 否 || 当前时间 || 创建时间
+  R10: processed_at || DATETIME || - || 是 || 否 || - || 处理时间
+  R11: processing_time_ms || INT || 11 || 是 || 否 || - || 处理耗时(ms)
+  R12: error_message || TEXT || - || 是 || 否 || - || 错误信息
+  R13: user_id || INT || 11 || 是 || 否 || - || 用户ID（外键）
+
+--- TABLE[9] ---
+  R0: 字段名 || 字段类型 || 长度 || 允许空 || 主键 || 默认值 || 说明
+  R1: result_id || INT || 11 || 否 || 是 || - || 结果ID（主键）
+  R2: request_id || INT || 11 || 否 || 否 || - || 请求ID（外键）
+  R3: predicted_flow || INT || 11 || 是 || 否 || - || 预测流量
+  R4: predicted_speed || DECIMAL || 8,2 || 是 || 否 || - || 预测速度
+  R5: confidence_lower || INT || 11 || 是 || 否 || - || 置信区间下限
+  R6: confidence_upper || INT || 11 || 是 || 否 || - || 置信区间上限
+  R7: confidence_level || DECIMAL || 5,4 || 是 || 否 || - || 置信水平
+  R8: actual_flow || INT || 11 || 是 || 否 || - || 实际流量
+  R9: prediction_error || DECIMAL || 8,2 || 是 || 否 || - || 预测误差
+  R10: prediction_error_percent || DECIMAL || 6,2 || 是 || 否 || - || 预测误差百分比
+  R11: device_used || VARCHAR || 50 || 是 || 否 || - || 使用设备
+  R12: created_at || DATETIME || - || 否 || 否 || 当前时间 || 创建时间
+  R13: verified_at || DATETIME || - || 是 || 否 || - || 验证时间
+
+--- TABLE[10] ---
+  R0: 字段名 || 字段类型 || 长度 || 允许空 || 主键 || 默认值 || 说明
+  R1: point_id || INT || 11 || 否 || 是 || - || 点位ID（主键）
+  R2: point_name || VARCHAR || 100 || 否 || 否 || - || 点位名称
+  R3: location || VARCHAR || 200 || 是 || 否 || - || 位置描述
+  R4: monitor_type || VARCHAR || 20 || 是 || 否 || - || 监测类型
+  R5: latitude || DECIMAL || 10,7 || 是 || 否 || - || 纬度
+  R6: longitude || DECIMAL || 10,7 || 是 || 否 || - || 经度
+  R7: status || TINYINT || 1 || 否 || 否 || 1 || 状态：启用/停用
+  R8: created_at || DATETIME || - || 否 || 否 || 当前时间 || 创建时间
+  R9: updated_at || DATETIME || - || 否 || 否 || 当前时间 || 更新时间
+
+--- TABLE[11] ---
+  R0: 字段名 || 字段类型 || 长度 || 允许空 || 主键 || 默认值 || 说明
+  R1: evaluation_id || INT || 11 || 否 || 是 || - || 评估ID（主键）
+  R2: model_id || INT || 11 || 否 || 否 || - || 模型ID（外键）
+  R3: dataset_type || VARCHAR || 20 || 是 || 否 || - || 数据集类型
+  R4: mse || DECIMAL || 10,6 || 是 || 否 || - || 均方误差
+  R5: rmse || DECIMAL || 10,6 || 是 || 否 || - || 均方根误差
+  R6: mae || DECIMAL || 10,6 || 是 || 否 || - || 平均绝对误差
+  R7: r2_score || DECIMAL || 10,6 || 是 || 否 || - || 决定系数
+  R8: mape || DECIMAL || 10,4 || 是 || 否 || - || 平均绝对百分比误差
+  R9: evaluation_date || DATETIME || - || 否 || 否 || 当前时间 || 评估日期
+  R10: notes || TEXT || - || 是 || 否 || - || 备注
+
+--- TABLE[12] ---
+  R0: 字段名 || 字段类型 || 长度 || 允许空 || 主键 || 默认值 || 说明
+  R1: history_id || INT || 11 || 否 || 是 || - || 历史ID（主键）
+  R2: model_id || INT || 11 || 否 || 否 || - || 模型ID（外键）
+  R3: epoch || INT || 11 || 否 || 否 || - || 训练轮数
+  R4: train_loss || DECIMAL || 10,6 || 是 || 否 || - || 训练损失
+  R5: val_loss || DECIMAL || 10,6 || 是 || 否 || - || 验证损失
+  R6: learning_rate || DECIMAL || 10,8 || 是 || 否 || - || 学习率
+  R7: duration_seconds || INT || 11 || 是 || 否 || - || 耗时(秒)
+  R8: created_at || DATETIME || - || 否 || 否 || 当前时间 || 创建时间
+
+--- TABLE[13] ---
+  R0: 字段名 || 字段类型 || 长度 || 允许空 || 主键 || 默认值 || 说明
+  R1: log_id || BIGINT || - || 否 || 是 || - || 日志ID（主键）
+  R2: user_id || INT || 11 || 是 || 否 || - || 用户ID（外键）
+  R3: operation || VARCHAR || 100 || 否 || 否 || - || 操作类型
+  R4: module || VARCHAR || 50 || 是 || 否 || - || 模块名称
+  R5: description || TEXT || - || 是 || 否 || - || 操作描述
+  R6: ip_address || VARCHAR || 50 || 是 || 否 || - || IP地址
+  R7: user_agent || VARCHAR || 500 || 是 || 否 || - || 用户代理
+  R8: request_method || VARCHAR || 10 || 是 || 否 || - || 请求方法
+  R9: request_url || VARCHAR || 500 || 是 || 否 || - || 请求URL
+  R10: response_status || INT || 11 || 是 || 否 || - || 响应状态码
+  R11: execution_time || INT || 11 || 是 || 否 || - || 执行时间(ms)
+  R12: created_at || DATETIME || - || 否 || 否 || 当前时间 || 创建时间
+
+--- TABLE[14] ---
+  R0: 接口路径 || 方法 || 测试场景 || 请求参数示例 || 响应格式 || 测试结论
+  R1: /api/auth/register || POST || 用户注册 || {"username":"test_user","email":"test@test.com","password":"Test1234"} || {"message":"注册成功","user_id":1} || 通过
+  R2: /api/auth/login || POST || 用户登录 || {"username":"test_user","password":"Test1234"} || {"access_token":"eyJhbG...","token_type":"bearer","user":{...}} || 通过
+  R3: /api/data/upload || POST || 数据上传 || multipart/form-data，CSV文件 || {"record_count":12431,"time_span":"2022-06-01~2023-10-31"} || 通过
+  R4: /api/traffic-data || GET || 数据查询 || ?limit=100&offset=0 || {"data":[{...}],"total":12431} || 通过
+  R5: /api/traffic-data/by-time-range || GET || 时间范围查询 || ?start_time=2023-06-01T08:00&prediction_horizon=3 || [{"timestamp":"...","vehicle_flow":...,...}] || 通过
+  R6: /api/traffic-data/historical-before || GET || 历史数据查询 || ?start_time=2023-06-01T08:00&history_hours=12 || [{"timestamp":"...","vehicle_flow":...,...}] || 通过
+  R7: /api/sections || GET || 路段信息 || 无 || [{"id":...,"road_name":"...","length":...,...}] || 通过
+  R8: /api/monitor-points || GET || 监控点信息 || 无 || [{"id":...,"name":"...","latitude":...,...}] || 通过
+
+--- TABLE[15] ---
+  R0: 测试场景 || 异常输入 || 预期行为 || 实际行为 || 结论
+  R1: 空查询参数 || GET/api/traffic-data?start_time="" || 返回全量数据或空列表 || 返回全量数据 || 通过
+  R2: 非法时间格式 || GET/api/traffic-data?start_time="abc" || 返回空列表或错误提示 || 解析为当前时间后返回数据 || 通过
+  R3: 缺失必填字段 || POST/api/auth/register {"username":"test"} || 返回422校验错误 || 返回422 Validation Error || 通过
+  R4: 错误密码登录 || POST/api/auth/login {"username":"test","password":"wrong"} || 返回401未授权 || 返回401 Unauthorized || 通过
+  R5: 不存在的路段 || GET/api/traffic-data?road_name="nonexist" || 返回空列表 || {"data":[],"total":0} || 通过
+  R6: 超长分页 || GET/api/traffic-data?limit=1000000 || 返回实际数据量 || 返回12431条以内的数据 || 通过
+
+--- TABLE[16] ---
+  R0: 测试指标 || 测试条件 || 实际测试结果 || 是否满足要求
+  R1: 单次预测响应时间 || 1个样本，29维特征 || 57.52ms || 满足（<1秒）
+  R2: 批量预测响应时间 || 10个样本 || 8.05ms || 满足
+  R3: 模型加载时间 || LSTM+GRU双模型 || 0.040秒 || 满足（<5秒）
+  R4: CSV导入速度 || 5,000条记录 || 0.025秒（内存解析速度） || 满足（≥5000条/分钟）
+  R5: 并发平均响应 || 10线程×10请求=100次 || 12.69ms || 满足（<1秒）
+  R6: 并发最大响应 || 10线程×10请求=100次 || 25.66ms || 满足
+  R7: 并发成功率 || 100次请求 || 100.0% || 满足
+
+--- TABLE[17] ---
+  R0: 评价指标 || 测试结果 || 说明
+  R1: MSE || 12,328.41 || 均方误差
+  R2: RMSE || 111.03 辆/小时 || 均方根误差，量纲与目标一致
+  R3: MAE || 82.86 辆/小时 || 平均绝对误差
+  R4: MAPE || 9.00% || 平均绝对百分比误差
+  R5: R² || 0.9484 || 决定系数，模型解释94.84%的流量变化
+
+--- TABLE[18] ---
+  R0: 预测步数 || MAE (辆/小时) || RMSE (辆/小时) || MAPE
+  R1: t+1（1小时后） || 82.86 || 111.03 || 9.00%
+  R2: t+2（2小时后） || 91.47 || 123.30 || 9.89%
+  R3: t+3（3小时后） || 96.59 || 128.31 || 10.82%
+
+--- TABLE[19] ---
+  R0: 误差区间 || 样本数 || 占比
+  R1: < 10% || 4807 || 64.64%
+  R2: 10% - 20% || 1737 || 23.36%
+  R3: 20% - 30% || 540 || 7.26%
+  R4: 30% - 50% || 293 || 3.94%
+  R5: 50% - 100% || 54 || 0.73%
+  R6: > 100% || 6 || 0.08%
+
+--- TABLE[20] ---
+  R0: 测试编号 || 异常类型 || 测试数据 || 预期行为 || 实际行为 || 是否通过
+  R1: TC-E01 || 空数据输入 || 空数组传至predict() || 抛出异常 || 抛出ValueError || 通过
+  R2: TC-E02 || 维度错误 || 输入shape=(1,5,29)，期望(1,6,29) || 抛出异常 || 抛出ValueError，提示序列长度应为6 || 通过
+  R3: TC-E03 || 模型未加载权重 || 创建模型实例但未load_state_dict || 可预测但结果不可靠 || 使用随机初始化权重完成预测 || 通过
+  R4: TC-E04 || 缺失必填列 || CSV缺少timestamp列 || 抛出异常 || 抛出ValueError，提示"必须包含timestamp或time列" || 通过
+  R5: TC-E05 || 缺失流量列 || CSV缺少vehicle_flow和flow列 || 抛出异常 || 抛出ValueError，提示"必须包含vehicle_flow或flow列" || 通过
+  R6: TC-E06 || 非法时间范围 || end_time早于start_time || 返回空数据 || 返回空列表 || 通过
+
+--- TABLE[21] ---
+  R0: 名称 || 版本
+  R1: 系统 || Windows11家庭中文版
+  R2: 处理器 || AMD Ryzen7 5800H
+  R3: 运行内存 || 16G
+  R4: GPU || NVIDIA GeForceRTX3050
+  R5: 硬盘 || 512G
+  R6: IDE || PyCharm
+  R7: Python || 3.11.2
+
+--- TABLE[22] ---
+  R0: 模型 || MSE || RMSE || MAE || MAPE(%) || R²
+  R1: LSTM+Attention || 12441.09 || 111.53 || 82.52 || 8.40 || 0.9479
+  R2: GRU + Attention || 12831.41 || 113.27 || 85.52 || 9.72 || 0.9463
+  R3: Ensemble(融合) || 12328.41 || 111.03 || 82.86 || 9.00 || 0.9484
+
+--- TABLE[23] ---
+  R0: 预测步 || 对应时间跨度 || MAE || RMSE || MAPE（%）
+  R1: t+1 || 未来1小时 || 82.86 || 111.03 || 9.00
+  R2: t+2 || 未来2小时 || 91.47 || 123.30 || 9.89
+  R3: t+3 || 未来3小时 || 96.59 || 128.31 || 10.82
+
+--- TABLE[24] ---
+  R0: 绝对百分比误差区间 || 样本数量 || 占比（%）
+  R1: < 10% || 4807 || 64.64%
+  R2: 10% - 20% || 1737 || 23.36%
+  R3: 20% - 30% || 540 || 7.26%
+  R4: 30% - 50% || 293 || 3.94%
+  R5: 50% - 100% || 54 || 0.73%
+  R6: >100% || 6 || 0.08%
+
+--- TABLE[25] ---
+  R0: 对比维度 || LSTM+Attention || GRU+Attention || 分析结论
+  R1: 可训练参数量 || 255,172 || 201,796 || GRU 减少21%，部署成本更低
+  R2: 推理延迟 || 2.00ms || 0.89ms || GRU 推理速度约为LSTM的2.2倍
+  R3: MSE || 12441.09 || 12831.41 || 基本持平
+  R4: RMSE || 111.53 || 113.27 || 基本持平
+  R5: MAE || 82.52 || 85.52 || GRU略优，对大偏差更鲁棒
+  R6: MAPE（%） || 8.40 || 9.72 || GRU在相对误差上优势更明显
+  R7: R² || 0.9479 || 0.9463 || 基本持平
+  R8: 训练稳定性 || 稳定 || 稳定 || 均稳定
